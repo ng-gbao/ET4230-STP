@@ -1,10 +1,15 @@
 # ET4230 – Spanning Tree Protocol
 
-A distributed, discrete-event simulation of classic IEEE 802.1D Spanning Tree Protocol (STP). The Python model exchanges configuration BPDUs between bridges and tracks convergence in simulated milliseconds. A separate Mininet and Open vSwitch lab exercises classic STP on Ubuntu 24.04 LTS.
+This project studies loop prevention in Layer 2 networks using Classic Spanning Tree Protocol (STP). It combines two independent implementations:
 
-## Installation and reproduction
+- A custom distributed, discrete-event Python simulator that models BPDU exchange, bridge and port elections, and convergence in simulated milliseconds.
+- A Mininet + Open vSwitch (OVS) lab that executes Classic STP using OVS and the Linux networking stack, verifies settled states and host reachability, and captures real BPDUs.
 
-Use Python 3.10 or newer. Running the simulator, exporting CSV/JSON, and generating the SVG require only the standard library. The development requirements add pytest and CairoSVG. PNG rendering also needs the system Cairo library and the DejaVu Sans font. On Debian or Ubuntu, these are available as `libcairo2` and `fonts-dejavu-core`.
+The simulator and the OVS lab have both been validated within the scope described below. The Python simulator does not execute inside OVS.
+
+## Python simulator: installation and reproduction
+
+Use Python 3.10 or newer. Running the simulator, exporting CSV/JSON, and generating the SVG require only the standard library. The development requirements in `requirements.txt` add pytest and CairoSVG (for optional PNG rendering). `requirements-ci.txt` instead pins pytest and its transitive dependencies for reproducible CI testing without the PNG renderer. Neither file installs Mininet or OVS, which are Ubuntu system packages. PNG rendering also needs the system Cairo library and the DejaVu Sans font. On Debian or Ubuntu, these are available as `libcairo2` and `fonts-dejavu-core`.
 
 From the repository root:
 
@@ -29,7 +34,7 @@ done
 cmp plots/comparison.png "$repro/comparison.png"
 ```
 
-The same version of Cairo and the same font installation are needed for a byte-for-byte PNG comparison. The CSV, JSON, and SVG do not depend on the rasterizer. [Cloud environment and verification details](CLOUD.md)
+The same version of Cairo and the same font installation are needed for a byte-for-byte PNG comparison. The CSV, JSON, and SVG do not depend on the rasterizer. [Historical Cloud verification](CLOUD.md)
 
 GitHub Actions runs the same pytest suite on Python 3.11 and 3.12 with the pinned dependencies in `requirements-ci.txt`. It compiles the Python sources and compares regenerated JSON, CSV and SVG files with their committed references. The workflow uploads JUnit XML and rebuilt artifacts. [CI workflow](.github/workflows/ci.yml)
 
@@ -80,6 +85,41 @@ In the baseline, the surviving eligible ports enter listening at 0 ms, learning 
 
 [Summary JSON with event timeline and baseline snapshots](results/summary.json) · [Summary CSV](results/summary.csv) · [Per-port CSV](results/ports.csv) · [SVG plot](results/comparison.svg) · [PNG plot](plots/comparison.png)
 
-## Ubuntu 24.04 LTS validation
+## Mininet + Open vSwitch: installation and runtime validation
 
-The separate harness provisions Mininet hosts and real OVS bridges, configures STP priority and port path costs, and checks elected root, port roles and states, both ends of the failed link, and end-to-end ping. It supports normal, priority-change and link-failure cases. Syntax, CLI and the mock harness tests ran in Codex Cloud. Real data-plane validation remains pending on an Ubuntu VM. [Run the VMware lab, inspect OVS, and capture BPDUs](docs/ubuntu.md)
+Use an isolated, dedicated Ubuntu VM with administrative access, network namespaces and veth support. The original procedure targeted Ubuntu 24.04 LTS; the completed runtime validation used Ubuntu 26.04.1 LTS, Linux 7.0.0-43-generic, CPython 3.14.4, Mininet 2.3.0, OVS 3.7.1 and tcpdump 4.99.6. NAT or bridged VMware networking is suitable provided the experimental topology is not attached to an external interface.
+
+From the repository root, install the system packages and verify the services:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y mininet openvswitch-switch net-tools iputils-ping tcpdump
+sudo systemctl enable --now openvswitch-switch
+sudo ovs-vsctl show
+sudo /usr/bin/python3 -c 'import mininet'
+```
+
+Check for conflicts with the lab bridge names `s1`, `s2` and `s3` and their interfaces before running. Use system Python for APT-installed Mininet, not the simulator virtual environment:
+
+```sh
+sudo /usr/bin/python3 ubuntu/validate_stp.py all --output /tmp/et4230-ovs-validation.json
+python3 -m json.tool /tmp/et4230-ovs-validation.json
+```
+
+Replace `all` with `normal`, `priority_change` or `link_failure` to run a single case. The harness enables Classic STP, disables RSTP, checks the expected root, path costs and port roles/states, and verifies ping after convergence. For full setup, precautions, OVS inspection and BPDU capture, see [Ubuntu lab instructions](docs/ubuntu.md).
+
+### Recorded Ubuntu results
+
+The following observations were recorded on 29 November 2026 at tested implementation revision [ae4bf95](https://github.com/ng-gbao/ET4230-STP/commit/ae4bf95ebce9e65969d85a2f38d4e03debf6be0b). All three cases matched the simulator's settled root, path costs and forwarding topology.
+
+| Scenario | Root | Forwarding / Blocking / Disabled (inter-switch ports) | Python simulated convergence (s) | OVS sampled wall-clock convergence (s) | Post-convergence ping |
+| --- | --- | --- | ---: | ---: | --- |
+| Normal | s1 | 5 / 1 / 0 | 30.000 | 50.994 | 6/6 |
+| Priority change | s3 | 5 / 1 / 0 | 30.000 | 30.521 | 6/6 |
+| Link failure | s1 | 4 / 0 / 2 | 30.000 | 30.770 | 6/6 |
+
+A separate link-failure capture run recorded 94 Classic STP BPDUs (91 Configuration BPDUs and three TCNs), topology-change acknowledgement flags, 30.572 s sampled failure convergence and 6/6 ping replies. Its baseline startup measurement was 50.824 s. Requested Hello Time was 2 s, but the effective and advertised value was 1 s on the tested OVS version; the matching source contains a unit-conversion omission. The exact cause of the additional startup transition delay remains unresolved.
+
+On the same Ubuntu VM, 78/78 Python tests passed and all four regenerated JSON, CSV and SVG artifacts matched the committed references. The Ubuntu measurements and PCAP are separate local experiment evidence, not the committed simulator artifacts in `results/`. See [validation details and limitations](docs/validation.md).
+
+Simulated time and sampled wall-clock time have different definitions; the numbers are not a performance benchmark. Pings were taken after convergence, not during recovery. The evidence does not establish transient loop freedom or full IEEE 802.1D compliance.
