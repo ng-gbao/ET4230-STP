@@ -1,4 +1,6 @@
-# Codex Cloud verification
+# Codex Cloud verification (historical)
+
+This file records the original pre-VM verification only. The subsequent Ubuntu runtime validation and BPDU capture were completed on 29 November 2026; see [current validation results](docs/validation.md#ubuntu-runtime-validation).
 
 The workspace was checked on 18 November 2026. It reported Debian 13.6 (trixie), Linux 6.18.57 and Python 3.12.14. Python 3.11.18 was also provisioned in a temporary directory for the verification matrix.
 
@@ -10,7 +12,7 @@ The workspace was checked on 18 November 2026. It reported Debian 13.6 (trixie),
 | `command -v ip tcpdump mn ovs-vsctl ovs-vswitchd` | Only `ip` was found. |
 | `/dev/net/tun` | Device path present in the published workspace. |
 
-The ordinary Cloud shell lacked the privileges and tooling for the documented system Mininet/OVS workflow. The system OVS lab and BPDU capture were not run in Cloud or on a separate Ubuntu VM. [Ubuntu VMware runtime instructions](docs/ubuntu.md)
+The ordinary Cloud shell lacked the privileges and tooling for the documented system Mininet/OVS workflow. At the time of this Cloud check, the system OVS lab and BPDU capture had not yet been run. They were later completed on the Ubuntu VM. [Ubuntu VMware runtime instructions](docs/ubuntu.md)
 
 ## Checks executed in Codex Cloud
 
