@@ -1,10 +1,10 @@
-# Ubuntu 24.04 LTS Mininet and Open vSwitch lab
+# Ubuntu Mininet and Open vSwitch lab
 
-Use a dedicated VM with administrative access and network namespace and veth support. The lab creates OVS bridges named `s1`, `s2` and `s3` and stops the network on exit. Its validation output describes a real OVS run, independent of the Python simulation artifacts. This procedure targets Ubuntu 24.04 LTS. Codex Cloud validation used mocks and CLI/syntax checks.
+Use a dedicated VM with administrative access and network namespace and veth support. The lab creates OVS bridges named `s1`, `s2` and `s3` and stops the network on exit. Its validation output describes a real OVS run, independent of the Python simulation artifacts. The original procedure targeted Ubuntu 24.04 LTS. Runtime validation was completed on Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic, x86_64, CPython 3.14.4, Mininet 2.3.0, OVS 3.7.1 (OVSDB schema 8.8.0) and tcpdump 4.99.6. Codex Cloud validation used mocks and CLI/syntax checks; see [validation results](validation.md).
 
 ## Prepare the VMware guest
 
-Create a fresh VMware Workstation or Fusion VM from the Ubuntu 24.04 LTS ISO for the guest architecture. A NAT adapter is sufficient for package downloads and GitHub access. Mininet uses guest-local veth pairs, so the lab topology needs no VMware bridged adapters. In the guest, confirm the OS release and test veth creation inside an ephemeral network namespace:
+Use a dedicated VMware Workstation or Fusion Ubuntu VM for the guest architecture. A NAT adapter is sufficient for package downloads and GitHub access; a bridged adapter also works. Mininet uses guest-local veth pairs. Do not connect the experimental topology to an external or physical network interface. In the guest, confirm the OS release and test veth creation inside an ephemeral network namespace:
 
 ```sh
 cat /etc/os-release
@@ -13,7 +13,7 @@ git clone https://github.com/ng-gbao/ET4230-STP.git
 cd ET4230-STP
 ```
 
-Check out the revision you want to validate and record `git rev-parse HEAD`.
+Check out the revision you want to validate and record `git rev-parse HEAD`. Check that the lab bridge names (`s1`, `s2`, `s3`) and their interface names do not conflict with existing resources. The commands below target a dedicated lab VM. The recorded run on a shared VM used a process-local wrapper to suppress Mininet's host-wide sysctl writes and scope cleanup to its own topology; this wrapper is not part of the repository. Do not run the unmodified procedure on a shared environment without accounting for those effects.
 
 ## Install and run
 
@@ -30,9 +30,9 @@ sudo /usr/bin/python3 ubuntu/validate_stp.py all --output /tmp/et4230-ovs-valida
 python3 -m json.tool /tmp/et4230-ovs-validation.json
 ```
 
-Choose `normal`, `priority_change` or `link_failure` in place of `all` to run a single case. The harness takes the topology and costs from `experiments/triangle.json`. It enables classic STP, disables RSTP, sets bridge priorities and port costs, and attaches one host per bridge. For the priority or link change it verifies the baseline, then lowers the priority of s3 or brings down both ends of s1–s3. The failure case requires both interfaces to report admin and carrier down. Each case requires the expected bridge IDs, root ID, path costs and inter-switch port roles and states for at least four seconds. The harness then waits for host-facing ports to forward and checks ping between hosts. The JSON file is written after every selected scenario passes.
+Choose `normal`, `priority_change` or `link_failure` in place of `all` to run a single case. The harness takes the topology and costs from `experiments/triangle.json`. It enables classic STP, disables RSTP, sets bridge priorities and port costs, and attaches one host per bridge. For the priority or link change it verifies the baseline, then lowers the priority of s3 or brings down both ends of s1–s3. The failure case requires both interfaces to report admin and carrier down. Each case requires the expected bridge IDs, root ID, path costs and inter-switch port roles and states for at least four seconds. The harness then waits for host-facing ports to forward and checks ping between hosts. The JSON file is written after all selected scenarios pass. Use separate invocations if independent per-case output files are needed. The simulator virtual environment is not required for this system-Python harness.
 
-Calls to OVSDB have bounded command timeouts. If a scenario times out, save the diagnostic output and inspect `sudo journalctl -u openvswitch-switch -u ovs-vswitchd -u ovsdb-server`. Before rerunning, check `sudo ovs-vsctl show` for leftover bridges. Use `sudo mn -c` only in the dedicated lab VM when an interrupted Mininet run left stale devices.
+Calls to OVSDB have bounded command timeouts. If a scenario times out, save the diagnostic output and inspect `sudo journalctl -u openvswitch-switch -u ovs-vswitchd -u ovsdb-server`. Before rerunning, check `sudo ovs-vsctl show` for leftover bridges. Avoid broad cleanup on a shared VM. Use `sudo mn -c` only in a dedicated lab VM when an interrupted Mininet run left stale devices; otherwise remove only resources owned by the lab after verifying their identity.
 
 To inspect the device while a scenario runs:
 
@@ -63,4 +63,6 @@ For this capture run one scenario at a time, for example `link_failure`. The s1�
 sudo tcpdump -nn -e -vv -r /tmp/et4230-stp.pcap
 ```
 
-In Wireshark, open the capture and apply the display filter `stp`. Inspect Root Identifier, Root Path Cost, Bridge Identifier, Port Identifier and timer values, and compare them with the OVS status observed during the same run.
+In Wireshark, open the capture and apply the display filter `stp`. Inspect Root Identifier, Root Path Cost, Bridge Identifier, Port Identifier and timer values, and compare them with the OVS status observed during the same run. TCN BPDUs do not contain the Configuration BPDU timer fields. A capture on one interface does not establish all network-wide events.
+
+For the tested OVS 3.7.1, the requested Hello Time of 2 s differed from the observed effective and on-wire value of 1 s. Record both values rather than assuming equality. See [the recorded measurements and source-level investigation](validation.md#ubuntu-runtime-validation) for the evidence and limitations.
