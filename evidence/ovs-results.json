@@ -1,0 +1,343 @@
+{
+  "repository": {
+    "remote": "https://github.com/ng-gbao/ET4230-STP.git",
+    "branch": "main",
+    "revision": "ae4bf95ebce9e65969d85a2f38d4e03debf6be0b",
+    "harness_path": "ubuntu/validate_stp.py",
+    "topology_path": "experiments/triangle.json"
+  },
+  "timing": {
+    "clock": "time.monotonic()",
+    "time_basis": "wall_clock",
+    "field": "sampled_convergence_seconds",
+    "start": {
+      "normal": "Immediately before Mininet starts the switches.",
+      "priority_change": "Immediately before requesting the s3 priority change, after baseline verification.",
+      "link_failure": "Immediately before requesting link s1-s3 down, after baseline verification."
+    },
+    "end": "Timestamp of the first matching OVSDB poll in the final match sequence lasting at least the stability window.",
+    "poll_sleep_seconds": 1,
+    "stability_window_seconds": 4,
+    "scenario_deadline_seconds": 90,
+    "excluded": [
+      "Stability confirmation after the first matching poll",
+      "Host-facing port checks",
+      "Post-convergence ping"
+    ],
+    "ping_loss_percent": "Packet loss from the post-convergence pingAll probe only."
+  },
+  "raw_ovsdb_observations": {
+    "log": "ovs.log",
+    "original_path": "evidence/session-03/run.log",
+    "sha256": "500f721f0b960c11862ea2f2d4ba95189f216cb0a5489bfbb39e3fc1af6369cd",
+    "contents": "Verbatim execution log with raw Bridge, Port and Interface output before ping, including the raw designated role on the disabled link endpoints."
+  },
+  "original_result_files": [
+    {
+      "experiment": "normal",
+      "original_path": "evidence/session-03/normal.json",
+      "sha256": "0259f01939d87cf6c03587e8b82c6d115fc0946f73345dde9c04aff87f097fc3"
+    },
+    {
+      "experiment": "priority_change",
+      "original_path": "evidence/session-03/priority-change.json",
+      "sha256": "12548fe08608c15203a68314a0da97e376aff05e45e2343031e82700c0c4aa5c"
+    },
+    {
+      "experiment": "link_failure",
+      "original_path": "evidence/session-03/link-failure.json",
+      "sha256": "ba3c9e8947857158eabb2e18a0958dc3c633fdea3432d9ab7ce0717b8671114e"
+    }
+  ],
+  "results": [
+    {
+      "experiment": "normal",
+      "root_id": "8000.020000000001",
+      "time_basis": "wall_clock",
+      "sampled_convergence_seconds": 50.994,
+      "bridges": {
+        "s1": {
+          "stp_bridge_id": "8000.020000000001",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "0"
+        },
+        "s2": {
+          "stp_bridge_id": "8000.020000000002",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "19"
+        },
+        "s3": {
+          "stp_bridge_id": "8000.020000000003",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "19"
+        }
+      },
+      "ports": {
+        "s1-eth1": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s2-eth1": {
+          "role": "root",
+          "state": "forwarding"
+        },
+        "s1-eth2": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s3-eth1": {
+          "role": "root",
+          "state": "forwarding"
+        },
+        "s2-eth2": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s3-eth2": {
+          "role": "alternate",
+          "state": "blocking"
+        }
+      },
+      "failed_interfaces": {},
+      "ping_loss_percent": 0.0
+    },
+    {
+      "experiment": "priority_change",
+      "root_id": "1000.020000000003",
+      "time_basis": "wall_clock",
+      "sampled_convergence_seconds": 30.521,
+      "bridges": {
+        "s1": {
+          "stp_bridge_id": "8000.020000000001",
+          "stp_designated_root": "1000.020000000003",
+          "stp_root_path_cost": "19"
+        },
+        "s2": {
+          "stp_bridge_id": "8000.020000000002",
+          "stp_designated_root": "1000.020000000003",
+          "stp_root_path_cost": "19"
+        },
+        "s3": {
+          "stp_bridge_id": "1000.020000000003",
+          "stp_designated_root": "1000.020000000003",
+          "stp_root_path_cost": "0"
+        }
+      },
+      "ports": {
+        "s1-eth1": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s2-eth1": {
+          "role": "alternate",
+          "state": "blocking"
+        },
+        "s1-eth2": {
+          "role": "root",
+          "state": "forwarding"
+        },
+        "s3-eth1": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s2-eth2": {
+          "role": "root",
+          "state": "forwarding"
+        },
+        "s3-eth2": {
+          "role": "designated",
+          "state": "forwarding"
+        }
+      },
+      "failed_interfaces": {},
+      "ping_loss_percent": 0.0
+    },
+    {
+      "experiment": "link_failure",
+      "root_id": "8000.020000000001",
+      "time_basis": "wall_clock",
+      "sampled_convergence_seconds": 30.77,
+      "bridges": {
+        "s1": {
+          "stp_bridge_id": "8000.020000000001",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "0"
+        },
+        "s2": {
+          "stp_bridge_id": "8000.020000000002",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "19"
+        },
+        "s3": {
+          "stp_bridge_id": "8000.020000000003",
+          "stp_designated_root": "8000.020000000001",
+          "stp_root_path_cost": "38"
+        }
+      },
+      "ports": {
+        "s1-eth1": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s2-eth1": {
+          "role": "root",
+          "state": "forwarding"
+        },
+        "s1-eth2": {
+          "role": "disabled",
+          "state": "disabled"
+        },
+        "s3-eth1": {
+          "role": "disabled",
+          "state": "disabled"
+        },
+        "s2-eth2": {
+          "role": "designated",
+          "state": "forwarding"
+        },
+        "s3-eth2": {
+          "role": "root",
+          "state": "forwarding"
+        }
+      },
+      "failed_interfaces": {
+        "s1-eth2": {
+          "admin_state": "down",
+          "link_state": "down"
+        },
+        "s3-eth1": {
+          "admin_state": "down",
+          "link_state": "down"
+        }
+      },
+      "ping_loss_percent": 0.0
+    }
+  ],
+  "bpdu_capture_runs": [
+    {
+      "date": "2026-11-29T23:32:06+0700",
+      "capture": "stp.pcap",
+      "interface": "s1-eth1",
+      "baseline": {
+        "experiment": "normal",
+        "root_id": "8000.020000000001",
+        "time_basis": "wall_clock",
+        "sampled_convergence_seconds": 50.824,
+        "bridges": {
+          "s1": {
+            "stp_bridge_id": "8000.020000000001",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "0"
+          },
+          "s2": {
+            "stp_bridge_id": "8000.020000000002",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "19"
+          },
+          "s3": {
+            "stp_bridge_id": "8000.020000000003",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "19"
+          }
+        },
+        "ports": {
+          "s1-eth1": {
+            "role": "designated",
+            "state": "forwarding"
+          },
+          "s2-eth1": {
+            "role": "root",
+            "state": "forwarding"
+          },
+          "s1-eth2": {
+            "role": "designated",
+            "state": "forwarding"
+          },
+          "s3-eth1": {
+            "role": "root",
+            "state": "forwarding"
+          },
+          "s2-eth2": {
+            "role": "designated",
+            "state": "forwarding"
+          },
+          "s3-eth2": {
+            "role": "alternate",
+            "state": "blocking"
+          }
+        },
+        "failed_interfaces": {}
+      },
+      "result": {
+        "experiment": "link_failure",
+        "root_id": "8000.020000000001",
+        "time_basis": "wall_clock",
+        "sampled_convergence_seconds": 30.572,
+        "bridges": {
+          "s1": {
+            "stp_bridge_id": "8000.020000000001",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "0"
+          },
+          "s2": {
+            "stp_bridge_id": "8000.020000000002",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "19"
+          },
+          "s3": {
+            "stp_bridge_id": "8000.020000000003",
+            "stp_designated_root": "8000.020000000001",
+            "stp_root_path_cost": "38"
+          }
+        },
+        "ports": {
+          "s1-eth1": {
+            "role": "designated",
+            "state": "forwarding"
+          },
+          "s2-eth1": {
+            "role": "root",
+            "state": "forwarding"
+          },
+          "s1-eth2": {
+            "role": "disabled",
+            "state": "disabled"
+          },
+          "s3-eth1": {
+            "role": "disabled",
+            "state": "disabled"
+          },
+          "s2-eth2": {
+            "role": "designated",
+            "state": "forwarding"
+          },
+          "s3-eth2": {
+            "role": "root",
+            "state": "forwarding"
+          }
+        },
+        "failed_interfaces": {
+          "s1-eth2": {
+            "admin_state": "down",
+            "link_state": "down"
+          },
+          "s3-eth1": {
+            "admin_state": "down",
+            "link_state": "down"
+          }
+        },
+        "ping_loss_percent": 0.0
+      },
+      "infrastructure_changed_categories": [
+        "iptables"
+      ],
+      "infrastructure_verification": {
+        "status": "PASS",
+        "categories": 19,
+        "initial_difference": "iptables chain packet/byte counters only",
+        "normalized_firewall_rules_and_policies": "MATCH",
+        "experiment_rerun": false
+      }
+    }
+  ]
+}
