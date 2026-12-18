@@ -9,7 +9,7 @@ The simulator and the OVS lab have both been validated within the scope describe
 
 ## Python simulator: installation and reproduction
 
-Use Python 3.10 or newer. Running the simulator, exporting CSV/JSON, and generating the SVG require only the standard library. The development requirements in `requirements.txt` add pytest and CairoSVG (for optional PNG rendering). `requirements-ci.txt` instead pins pytest and its transitive dependencies for reproducible CI testing without the PNG renderer. Neither file installs Mininet or OVS, which are Ubuntu system packages. PNG rendering also needs the system Cairo library and the DejaVu Sans font. On Debian or Ubuntu, these are available as `libcairo2` and `fonts-dejavu-core`.
+Use Python 3.10 or newer. Running the simulator, exporting CSV/JSON, and generating the SVG require only the standard library. The unified `requirements.txt` pins pytest and its dependencies for reproducible testing, and includes CairoSVG for optional PNG rendering. Mininet and OVS must be installed separately as Ubuntu system packages. PNG rendering also needs the system Cairo library and the DejaVu Sans font. On Debian or Ubuntu, these are available as `libcairo2` and `fonts-dejavu-core`.
 
 From the repository root:
 
@@ -34,9 +34,9 @@ done
 cmp plots/comparison.png "$repro/comparison.png"
 ```
 
-The same version of Cairo and the same font installation are needed for a byte-for-byte PNG comparison. The CSV, JSON, and SVG do not depend on the rasterizer. [Historical Cloud verification](CLOUD.md)
+The same version of Cairo and the same font installation are needed for a byte-for-byte PNG comparison. The CSV, JSON, and SVG do not depend on the rasterizer.
 
-GitHub Actions runs the same pytest suite on Python 3.11 and 3.12 with the pinned dependencies in `requirements-ci.txt`. It compiles the Python sources and compares regenerated JSON, CSV and SVG files with their committed references. The workflow uploads JUnit XML and rebuilt artifacts. [CI workflow](.github/workflows/ci.yml)
+GitHub Actions runs the same pytest suite on Python 3.11 and 3.12 with the pinned dependencies in `requirements.txt`. It compiles the Python sources and compares regenerated JSON, CSV and SVG files with their committed references. The workflow uploads JUnit XML and rebuilt artifacts. [CI workflow](.github/workflows/ci.yml)
 
 ## How the simulation works
 

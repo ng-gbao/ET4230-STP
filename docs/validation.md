@@ -23,7 +23,7 @@ Eight fixed test configurations cover a single bridge, two bridges, triangle, sq
 
 The oracle tests settled outcomes on small topologies. In between checkpoints the simulator can briefly use outdated BPDU information or have an incomplete or cyclic data graph. The finite advertisement lifetime, per-port cache, fixed propagation, shared timers and simultaneous endpoint link detection are simplifications. With an artificially high propagation delay or long path, relayed information can expire before reaching all bridges. There is no full convergence proof, malformed wire-frame handling or per-frame forwarding validation. The triangle experiment runner requires a connected final topology; disconnected components are checked directly in the simulator tests.
 
-The Python and static harness tests originally ran in [Codex Cloud](../CLOUD.md). The OVS status, timing and connectivity tests in the mock suite exercise the Python harness with representative data, not the actual OVS data plane. The following separate Ubuntu VM runs supply runtime evidence.
+The Python and static harness tests originally ran in Codex Cloud. The OVS status, timing and connectivity tests in the mock suite exercise the Python harness with representative data, not the actual OVS data plane. The following separate Ubuntu VM runs supply runtime evidence.
 
 ## Ubuntu runtime validation
 

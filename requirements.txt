@@ -1,2 +1,13 @@
+# ET4230-STP Python Dependencies
+
+# Testing
 pytest==8.4.2
+
+# Testing dependencies pinned for reproducibility and CI
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+
+# Visualization (SVG to PNG conversion)
 CairoSVG==2.8.2
