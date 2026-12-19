@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from stp.simulator import Simulation
+from simulator import Simulation
 
 
 def topology(size, edges):
@@ -168,10 +168,10 @@ def test_seeded_topologies_against_reference(seed, scenario):
 def test_five_switch_oracle(index):
     import json
     from pathlib import Path
-    from stp.simulator import Timers
-    from ubuntu.validate_stp import EXPECTED, HOST_PORT
+    from simulator import Timers
+    from validate_stp import EXPECTED, HOST_PORT
 
-    cfg = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
+    cfg = json.loads((Path(__file__).parents[1] / "experiments/five_switch.json").read_text())
     case = cfg["experiments"][index]
     bridges, links = cfg["bridges"], cfg["links"]
     assert len(bridges) == 5 and len(links) == 8

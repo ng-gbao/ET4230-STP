@@ -2,11 +2,18 @@ import json
 from pathlib import Path
 import unittest
 
-from stp.experiments import run
-from stp.simulator import BridgeID, Simulation
+from run import run
+from simulator import BridgeID, Simulation
 
 
-CONFIG = json.loads((Path(__file__).parents[1] / "experiments/triangle.json").read_text())
+LAB = json.loads((Path(__file__).parents[1] / "experiments/five_switch.json").read_text())
+# Isolate a single cycle for unit tests. End-to-end tests always run the full lab.
+NODES = ("s1", "s2", "s3")
+CONFIG = {
+    "bridges": {name: LAB["bridges"][name] for name in NODES},
+    "links": [link for link in LAB["links"] if link[1] in NODES and link[3] in NODES],
+    "propagation_ms": LAB["propagation_ms"],
+}
 
 
 def triangle(links=None):
@@ -83,15 +90,15 @@ class SpanningTreeTests(unittest.TestCase):
         self.assertEqual(sim.bridges["s3"].root_port, 1)
 
     def test_experiments_switch_expected_root_and_paths(self):
-        results = {row["experiment"]: row for row in run(CONFIG)}
+        results = {row["experiment"]: row for row in run(LAB)}
         normal, priority, failure = (results[name] for name in (
             "normal", "priority_change", "link_failure"
         ))
-        self.assertEqual(normal["forwarding_links"], ["s1-s2", "s1-s3"])
-        self.assertEqual(priority["forwarding_links"], ["s1-s3", "s2-s3"])
-        self.assertEqual(failure["forwarding_links"], ["s1-s2", "s2-s3"])
-        self.assertEqual(failure["bridges"]["s3"]["root_port"], 2)
-        self.assertEqual(failure["bridges"]["s3"]["root_cost"], 38)
+        self.assertEqual(normal["forwarding_links"], ["s1-s2", "s1-s3", "s2-s4", "s2-s5"])
+        self.assertEqual(priority["forwarding_links"], ["s1-s3", "s2-s3", "s3-s4", "s3-s5"])
+        self.assertEqual(failure["forwarding_links"], ["s1-s3", "s2-s3", "s3-s4", "s3-s5"])
+        self.assertEqual(failure["bridges"]["s2"]["root_port"], 2)
+        self.assertEqual(failure["bridges"]["s2"]["root_cost"], 38)
         self.assertEqual(priority["before"], failure["before"])
 
 

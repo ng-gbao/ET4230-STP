@@ -23,19 +23,17 @@ jobs:
       - name: Install pinned test dependencies
         run: python -m pip install -r requirements.txt
       - name: Check Python syntax
-        run: python -m compileall -q stp tests ubuntu
+        run: python -m compileall -q python-simu tests mininet-ovs
       - name: Run pytest
         run: python -m pytest -ra --junitxml="$RUNNER_TEMP/stp-report/pytest.xml"
       - name: Regenerate and verify experiment artifacts
         run: |
           out="$RUNNER_TEMP/stp-report/experiments"
-          python -m stp.experiments --config experiments/five_switch.json --output "$out"
-          python -m json.tool "$out/summary.json" >/dev/null
-          python -m stp.plot --input "$out/summary.json" --output "$out/comparison.svg"
-          python -m stp.figures --input "$out/summary.json" --output "$out/trees.svg"
-          cmp plots/trees.svg "$out/trees.svg"
-          for artifact in summary.json summary.csv ports.csv timeline.csv comparison.svg; do
-            cmp "results/$artifact" "$out/$artifact"
+          sha256sum -c python-simu/output/checksums.sha256
+          python python-simu/run.py --output "$out"
+          test -s "$out/comparison.png"
+          for artifact in summary.json summary.csv ports.csv timeline.csv comparison.svg trees.svg python.log; do
+            cmp "python-simu/output/$artifact" "$out/$artifact"
           done
       - name: Upload test report and simulation artifacts
         if: always()

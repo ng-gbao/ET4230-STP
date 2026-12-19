@@ -15,13 +15,12 @@ Use Python 3.10+ with Cairo and DejaVu Sans installed for PNG output.
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q
-python -m stp.experiments
-python -m stp.plot --png plots/comparison.png
-python -m stp.figures
+python python-simu/run.py
 ```
 
-Inspect [summary](results/summary.csv), [ports](results/ports.csv), [events](results/timeline.csv) and [snapshots](results/summary.json). Check the committed files before regeneration with `sha256sum -c evidence/checksums.sha256`. PNG bytes depend on the rendering environment.
+Run `python -m pytest -q` for tests alone. Use `python python-simu/run.py --verify` to regenerate the simulation, run tests and refresh the JUnit report and checksums. For a comparison without touching tracked files, use `python python-simu/run.py --output /tmp/stp-results`.
+
+Inspect [summary](python-simu/output/summary.csv), [ports](python-simu/output/ports.csv), [events](python-simu/output/timeline.csv) and [snapshots](python-simu/output/summary.json). Check the committed files before regeneration with `sha256sum -c python-simu/output/checksums.sha256`. PNG bytes depend on the rendering environment.
 
 ## Experiments
 
@@ -38,13 +37,13 @@ Inspect [summary](results/summary.csv), [ports](results/ports.csv), [events](res
 
 Each settled tree has four active edges. With equal costs, s4 and s5 select s2 over s3 by sender Bridge ID. Losing s1–s2 moves their paths to s3. Losing s4–s5 leaves the forwarding tree connected.
 
-![Settled trees and port events](plots/trees.svg)
+![Settled trees and port events](python-simu/output/trees.svg)
 
-![Simulation comparison](plots/comparison.png)
+![Simulation comparison](python-simu/output/comparison.png)
 
 ## How the simulation works
 
-- `stp/simulator.py` maintains independent bridge and port state. A priority queue delivers BPDUs and timer expirations in timestamp order, breaking equal-time ties by insertion order. There is no global spanning-tree computation.
+- `python-simu/simulator.py` maintains independent bridge and port state. A priority queue delivers BPDUs and timer expirations in timestamp order, breaking equal-time ties by insertion order. There is no global spanning-tree computation.
 - Every bridge starts with its own Bridge ID as root. Bridge IDs compare by priority, then numerically by MAC address. Root Port candidates compare by advertised root ID, advertised root path cost plus local ingress cost, sender Bridge ID, sender port number, then local port number.
 - Each remaining active port compares its own outgoing vector to the most recent live vector received from its peer. A lower outgoing vector wins Designated Port. A losing non-root port becomes alternate and blocks.
 - Designated ports transmit configuration BPDUs at the hello interval and on relevant changes. BPDUs take a configured time to arrive, and the received vector expires if it stops being refreshed. Root and Designated ports entering the active set wait through listening and learning before forwarding.

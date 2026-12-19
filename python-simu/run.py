@@ -1,13 +1,18 @@
-"""Run reproducible experiment scenarios and export JSON and CSV."""
+"""Run all five-switch scenarios and export data, charts and a log."""
 
 import argparse
+import hashlib
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
 import csv
 from dataclasses import asdict
 from itertools import groupby
 import json
 from pathlib import Path
 
-from stp.simulator import Simulation, Timers, connected_components
+from simulator import Simulation, Timers, connected_components
+from visualize import render
 
 
 def stable(sim, snapshot):
@@ -148,18 +153,49 @@ def export(results, output):
                 writer.writerow({"experiment": result["experiment"], **port})
 
 
+LAB = Path(__file__).resolve().parent
+ROOT = LAB.parent
+CONFIG = ROOT / "experiments/five_switch.json"
+
+
+def verify(output):
+    """Run the test suite and record checksums for the published lab bundle."""
+    report = output / "pytest.xml"
+    subprocess.run([sys.executable, "-m", "pytest", "-q", f"--junitxml={report}"],
+                   cwd=ROOT, check=True)
+    xml = ET.parse(report)
+    for suite in xml.iter("testsuite"):
+        suite.attrib.pop("hostname", None)
+    xml.write(report, encoding="utf-8", xml_declaration=True)
+    files = [CONFIG, *sorted(LAB.glob("*.py")), report, output / "python.log",
+             *(output / name for name in ("summary.json", "summary.csv", "ports.csv",
+                                          "timeline.csv", "comparison.svg", "comparison.png",
+                                          "trees.svg"))]
+    lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}"
+             for p in files]
+    (output / "checksums.sha256").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("experiments/five_switch.json"))
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=LAB / "output")
+    parser.add_argument("--verify", action="store_true", help="run tests and checksum the default output")
     args = parser.parse_args()
-    results = run(json.loads(args.config.read_text(encoding="utf-8")))
-    export(results, args.output)
-    for result in results:
-        print(f"{result['experiment']}: {result['root_id']}, "
-              f"convergence {result['convergence_ms']} ms simulated, "
-              f"connectivity {result['connectivity_restoration_ms']} ms simulated, "
-              f"{result['state_counts']}")
+    output = args.output.resolve()
+    if args.verify and output != LAB / "output":
+        parser.error("--verify requires the default output directory")
+    results = run(json.loads(CONFIG.read_text(encoding="utf-8")))
+    export(results, output)
+    render(results, output)
+    lines = [f"{r['experiment']}: {r['root_id']}, "
+             f"convergence {r['convergence_ms']} ms simulated, "
+             f"connectivity {r['connectivity_restoration_ms']} ms simulated, "
+             f"{r['state_counts']}" for r in results]
+    log = "\n".join(lines) + "\n"
+    (output / "python.log").write_text(log, encoding="utf-8")
+    print(log, end="")
+    if args.verify:
+        verify(output)
 
 
 if __name__ == "__main__":

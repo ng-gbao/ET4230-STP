@@ -1,12 +1,19 @@
 import json
 from pathlib import Path
 
-from stp.experiments import export, run
-from stp.plot import comparison
-from stp.simulator import Simulation, Timers
+from run import export, run
+from visualize import comparison
+from simulator import Simulation, Timers
 
 
-CONFIG = json.loads((Path(__file__).parents[1] / "experiments/triangle.json").read_text())
+LAB = json.loads((Path(__file__).parents[1] / "experiments/five_switch.json").read_text())
+# Isolate a single cycle for unit tests. End-to-end tests always run the full lab.
+NODES = ("s1", "s2", "s3")
+CONFIG = {
+    "bridges": {name: LAB["bridges"][name] for name in NODES},
+    "links": [link for link in LAB["links"] if link[1] in NODES and link[3] in NODES],
+    "propagation_ms": LAB["propagation_ms"],
+}
 
 
 def new_simulation():
@@ -162,7 +169,7 @@ def test_short_forward_delay_times_both_state_transitions():
 
 
 def test_experiment_timing_matches_observed_changes():
-    for result in run(CONFIG):
+    for result in run(LAB):
         timeline = result["timeline"]
         assert timeline == sorted(timeline, key=lambda change: change["time_ms"])
         assert result["convergence_ms"] == timeline[-1]["time_ms"] - result["trigger_ms"]
@@ -176,9 +183,9 @@ def test_experiment_timing_matches_observed_changes():
 
 
 def test_variations_affect_timers_or_forwarding_paths():
-    results = {row["experiment"]: row for row in run(CONFIG)}
+    results = {row["experiment"]: row for row in run(LAB)}
     normal = results["normal"]
-    assert results["higher_path_cost"]["bridges"]["s3"]["root_cost"] == 38
+    assert results["higher_path_cost"]["bridges"]["s2"]["root_cost"] == 38
     assert results["higher_path_cost"]["forwarding_links"] != normal["forwarding_links"]
     assert results["blocked_link_failure"]["forwarding_links"] == normal["forwarding_links"]
     assert results["blocked_link_failure"]["convergence_ms"] == 0
@@ -189,8 +196,8 @@ def test_variations_affect_timers_or_forwarding_paths():
 
 def test_repeated_experiments_export_identical_artifacts(tmp_path):
     first, second = tmp_path / "first", tmp_path / "second"
-    results_a = run(CONFIG)
-    results_b = run(CONFIG)
+    results_a = run(LAB)
+    results_b = run(LAB)
     assert results_a == results_b
     export(results_a, first)
     export(results_b, second)

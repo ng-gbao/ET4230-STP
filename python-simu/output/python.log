@@ -1,18 +1,6 @@
-Python 3.12.16
-........................................................................ [ 84%]
-.............                                                            [100%]
-- generated xml file: evidence/pytest.xml --
-85 passed in 0.69s
 normal: 32768/02:00:00:00:00:01, convergence 30000 ms simulated, connectivity 30000 ms simulated, {'forwarding': 12, 'blocking': 4, 'disabled': 0, 'listening': 0, 'learning': 0}
 priority_change: 4096/02:00:00:00:00:03, convergence 30010 ms simulated, connectivity 30010 ms simulated, {'forwarding': 12, 'blocking': 4, 'disabled': 0, 'listening': 0, 'learning': 0}
 link_failure: 32768/02:00:00:00:00:01, convergence 30010 ms simulated, connectivity 30010 ms simulated, {'forwarding': 11, 'blocking': 3, 'disabled': 2, 'listening': 0, 'learning': 0}
 blocked_link_failure: 32768/02:00:00:00:00:01, convergence 0 ms simulated, connectivity 0 ms simulated, {'forwarding': 11, 'blocking': 3, 'disabled': 2, 'listening': 0, 'learning': 0}
 higher_path_cost: 32768/02:00:00:00:00:01, convergence 30000 ms simulated, connectivity 30000 ms simulated, {'forwarding': 12, 'blocking': 4, 'disabled': 0, 'listening': 0, 'learning': 0}
 short_forward_delay: 32768/02:00:00:00:00:01, convergence 24000 ms simulated, connectivity 24000 ms simulated, {'forwarding': 12, 'blocking': 4, 'disabled': 0, 'listening': 0, 'learning': 0}
-Reproduced results/comparison.svg
-Reproduced results/ports.csv
-Reproduced results/summary.csv
-Reproduced results/summary.json
-Reproduced results/timeline.csv
-Reproduced plots/comparison.png
-Reproduced plots/trees.svg

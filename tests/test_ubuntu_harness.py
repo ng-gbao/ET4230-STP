@@ -8,10 +8,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from ubuntu import validate_stp as harness
+import validate_stp as harness
 
 
-CONFIG = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
+CONFIG = json.loads((Path(__file__).parents[1] / "experiments/five_switch.json").read_text())
 
 
 def test_ovs_commands_have_both_timeouts_and_capture_output(monkeypatch):
@@ -183,7 +183,7 @@ def test_mininet_config_with_reordered_links_and_cleanup(monkeypatch, success):
 
 def test_export_separates_capture_and_repetitions(tmp_path):
     import csv
-    from ubuntu.export_ovs import export
+    from export_ovs import export
     for i in (1, 2):
         trials = [dict(experiment=case, root_id="test", sampled_convergence_seconds=i,
                        ping_loss_percent=0, forwarding_links=[], ports={}, samples=[])

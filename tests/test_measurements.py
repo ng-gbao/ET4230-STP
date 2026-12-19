@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from stp.experiments import connectivity_restoration, export, run
-from stp.simulator import BridgeID, Simulation, Timers
+from run import connectivity_restoration, export, run
+from simulator import BridgeID, Simulation, Timers
 
 
-CONFIG = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
+CONFIG = json.loads((Path(__file__).parents[1] / "experiments/five_switch.json").read_text())
 
 
 @pytest.mark.parametrize(("case", "control", "overall", "restoration"), [
