@@ -8,16 +8,16 @@ from stp.experiments import connectivity_restoration, export, run
 from stp.simulator import BridgeID, Simulation, Timers
 
 
-CONFIG = json.loads((Path(__file__).parents[2] / "experiments/triangle.json").read_text())
+CONFIG = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
 
 
 @pytest.mark.parametrize(("case", "control", "overall", "restoration"), [
-    ("normal", 20, 30000, 30000),
-    ("priority_change", 20, 30000, 30000),
-    ("link_failure", 0, 30000, 30000),
+    ("normal", 30, 30000, 30000),
+    ("priority_change", 20, 30010, 30010),
+    ("link_failure", 30, 30010, 30010),
     ("blocked_link_failure", 0, 0, 0),
-    ("higher_path_cost", 20, 30000, 30000),
-    ("short_forward_delay", 20, 24000, 24000),
+    ("higher_path_cost", 30, 30000, 30000),
+    ("short_forward_delay", 30, 24000, 24000),
 ])
 def test_metrics_against_trace_and_actual_forwarding_graph(case, control, overall, restoration):
     result = next(row for row in run(CONFIG) if row["experiment"] == case)

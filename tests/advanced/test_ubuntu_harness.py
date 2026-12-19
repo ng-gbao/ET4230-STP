@@ -11,7 +11,7 @@ import pytest
 from ubuntu import validate_stp as harness
 
 
-CONFIG = json.loads((Path(__file__).parents[2] / "experiments/triangle.json").read_text())
+CONFIG = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
 
 
 def test_ovs_commands_have_both_timeouts_and_capture_output(monkeypatch):
@@ -64,24 +64,24 @@ def test_ovs_status_errors_identify_the_table_and_row(monkeypatch, status):
 @pytest.fixture
 def failed_link_poll(monkeypatch):
     clock = SimpleNamespace(now=0)
-    ports = {("s3", 2): "s3-right", ("s2", 2): "s2-right",
-             ("s1", 2): "lost-left", ("s3", 1): "lost-right",
-             ("s2", 1): "s2-left", ("s1", 1): "s1-left"}
-    ids = ("8000.020000000001", "8000.020000000002", "8000.020000000003")
+    ports = {(b, n): f"{b}-eth{n}" for b, roles in harness.EXPECTED["link_failure"][3].items()
+             for n in range(1, len(roles)+1)}
+    ports["s1", 1], ports["s2", 1] = "lost-left", "lost-right"
     bridges = {
-        f"s{i}": {"stp_designated_root": ids[0], "stp_root_path_cost": str(cost),
-                   "stp_bridge_id": bridge_id}
-        for i, (cost, bridge_id) in enumerate(zip((0, 19, 38), ids), 1)
+        f"s{i}": {"stp_designated_root": "8000.020000000001", "stp_root_path_cost": str(cost),
+                   "stp_bridge_id": f"8000.02000000000{i}"}
+        for i, cost in enumerate((0, 38, 19, 38, 38), 1)
     }
-    states = {"s1-left": ("designated", "forwarding"), "s2-left": ("root", "forwarding"),
-              "lost-left": ("", "disabled"), "lost-right": ("", "disabled"),
-              "s2-right": ("designated", "forwarding"), "s3-right": ("root", "forwarding")}
-    observed = {name: {"stp_role": role, "stp_state": state} for name, (role, state) in states.items()}
+    observed = {}
+    for (bridge, number), name in ports.items():
+        role = harness.EXPECTED["link_failure"][3][bridge][number-1]
+        state = {"disabled": "disabled", "alternate": "blocking"}.get(role, "forwarding")
+        observed[name] = {"stp_role": role, "stp_state": state}
 
     def advance(seconds):
         clock.now += seconds
 
-    monkeypatch.setattr(harness, "time", SimpleNamespace(monotonic=lambda: clock.now, sleep=advance))
+    monkeypatch.setattr(harness, "time", SimpleNamespace(time=lambda: clock.now, monotonic=lambda: clock.now, sleep=advance))
     monkeypatch.setattr(harness, "ovs_status", lambda table: bridges if table == "Bridge" else observed)
     return clock, ports
 
@@ -155,7 +155,7 @@ def test_mininet_config_with_reordered_links_and_cleanup(monkeypatch, success):
     monkeypatch.setitem(sys.modules, "mininet.node", SimpleNamespace(OVSSwitch="ovs"))
     monkeypatch.setattr(harness, "ovs", lambda *args: calls.append(("ovs", *args)))
     monkeypatch.setattr(harness, "ovs_status", lambda _: {
-        f"s{i}-port3": {"stp_state": "forwarding"} for i in range(1, 4)
+        f"s{i}-port5": {"stp_state": "forwarding"} for i in range(1, 6)
     })
 
     def verify(case, config, ports, started):
@@ -173,9 +173,25 @@ def test_mininet_config_with_reordered_links_and_cleanup(monkeypatch, success):
             harness.run("link_failure", config)
     assert calls[0] == ("create", {"controller": None, "switch": "ovs"})
     assert calls[1] == ("start",)
-    assert calls[2][:5] == ("ovs", "--", "set", "Port", "s2-port2")
+    assert calls[2][:5] == ("ovs", "--", "set", "Port", "s4-port3")
     assert "other_config:stp-path-cost=19" in calls[2]
     assert "other_config:stp-priority=32768" in calls[2]
     assert "stp_enable=true" in calls[2] and "rstp_enable=false" in calls[2]
-    assert calls[3:] == [("verify", "normal"), ("link", "s1", "s3", "down"),
+    assert calls[3:] == [("verify", "normal"), ("link", "s1", "s2", "down"),
                          ("verify", "link_failure"), ("stop",)]
+
+
+def test_export_separates_capture_and_repetitions(tmp_path):
+    import csv
+    from ubuntu.export_ovs import export
+    for i in (1, 2):
+        trials = [dict(experiment=case, root_id="test", sampled_convergence_seconds=i,
+                       ping_loss_percent=0, forwarding_links=[], ports={}, samples=[])
+                  for case in harness.EXPECTED]
+        (tmp_path / f"run-{i}.json").write_text(json.dumps(trials))
+    (tmp_path / "capture.json").write_text("[]")
+    export(tmp_path)
+    with (tmp_path / "ovs-statistics.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 3
+    assert all(row["n"] == "2" and row["mean_s"] == "1.5" for row in rows)

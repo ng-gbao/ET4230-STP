@@ -10,19 +10,15 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
+HOST_PORT = 5
+D, R, A, X = "designated", "root", "alternate", "disabled"
 EXPECTED = {
-    "normal": ("s1", 32768, {"s1": 0, "s2": 19, "s3": 19}, {
-        "s1": ("designated", "designated"), "s2": ("root", "designated"),
-        "s3": ("root", "alternate"),
-    }),
-    "priority_change": ("s3", 4096, {"s1": 19, "s2": 19, "s3": 0}, {
-        "s1": ("designated", "root"), "s2": ("alternate", "root"),
-        "s3": ("designated", "designated"),
-    }),
-    "link_failure": ("s1", 32768, {"s1": 0, "s2": 19, "s3": 38}, {
-        "s1": ("designated", "disabled"), "s2": ("root", "designated"),
-        "s3": ("disabled", "root"),
-    }),
+    "normal": ("s1", 32768, dict(s1=0, s2=19, s3=19, s4=38, s5=38),
+               dict(s1=(D,D), s2=(R,D,D,D), s3=(R,A,D,D), s4=(R,A,D), s5=(R,A,A))),
+    "priority_change": ("s3", 4096, dict(s1=19, s2=19, s3=0, s4=19, s5=19),
+                        dict(s1=(D,R), s2=(A,R,D,D), s3=(D,D,D,D), s4=(A,R,D), s5=(A,R,A))),
+    "link_failure": ("s1", 32768, dict(s1=0, s2=38, s3=19, s4=38, s5=38),
+                     dict(s1=(X,D), s2=(X,R,D,D), s3=(R,D,D,D), s4=(A,R,D), s5=(A,R,A))),
 }
 
 
@@ -78,6 +74,9 @@ def verify(case, config, ports, started):
         state = {"alternate": "blocking", "disabled": "disabled"}.get(role, "forwarding")
         expected[interface] = (role, state)
     failed = {interface for interface, (_, state) in expected.items() if state == "disabled"}
+    if set(ports) != {(b, n) for b in roles for n in range(1, len(roles[b])+1)}:
+        raise ValueError("incomplete inter-switch port mapping")
+    samples = []
     first_match = None
     bridge_status, observed, interface_status = {}, {}, {}
     deadline = started + 90
@@ -104,12 +103,21 @@ def verify(case, config, ports, started):
             and bridge_status[name].get("stp_root_path_cost") == str(cost)
             for name, cost in costs.items()
         )
+        samples.append(dict(elapsed_s=round(now-started, 6), matched=ready,
+                            bridges={b: bridge_status.get(b, {}) for b in costs},
+                            ports={p: port_status.get(p, {}) for p in expected}))
         if ready:
             if first_match is None:
                 first_match = now
             if now - first_match >= 4:
                 return {
                     "experiment": case,
+                    "started_epoch_s": time.time() - (time.monotonic() - started),
+                    "samples": samples,
+                    "forwarding_links": [
+                        edge for edge, a, ap, b, bp, _ in config["links"]
+                        if observed[ports[a, ap]][1] == observed[ports[b, bp]][1] == "forwarding"
+                    ],
                     "root_id": root_id,
                     "time_basis": "wall_clock",
                     "sampled_convergence_seconds": round(first_match - started, 3),
@@ -126,14 +134,15 @@ def verify(case, config, ports, started):
     failed_status = {port: interface_status.get(port) for port in sorted(failed)}
     raise RuntimeError(f"{case}: STP did not stabilize within 90 s. "
                        f"Expected root={root_id}, costs={costs}, ports={expected}. "
-                       f"Observed bridges={bridge_status}, ports={observed}, "
+                       f"Observed bridges={ {b: bridge_status.get(b) for b in costs} }, ports={observed}, "
                        f"failed interfaces={failed_status}")
 
 
-def run(case, config):
+def run(case, config, capture=None):
     from mininet.net import Mininet
     from mininet.node import OVSSwitch
 
+    process = None
     net = Mininet(controller=None, switch=OVSSwitch)
     try:
         print(f"{case}: building Mininet topology and waiting for a stable baseline", file=sys.stderr)
@@ -141,7 +150,7 @@ def run(case, config):
         for i, name in enumerate(config["bridges"], 1):
             net.addSwitch(name, failMode="standalone", stp=True)
             net.addHost(f"h{i}", ip=f"10.0.0.{i}/24")
-            link = net.addLink(name, f"h{i}", port1=3)
+            link = net.addLink(name, f"h{i}", port1=HOST_PORT)
             host_interfaces[name] = link.intf1.name
         ports = {}
         port_settings = []
@@ -155,13 +164,20 @@ def run(case, config):
                                       f"other_config:stp-path-cost={cost}"])
         settings = []
         for name, bridge in config["bridges"].items():
-            settings.extend(["--", "set", "Port", host_interfaces[name], "other_config:stp-port-num=3",
+            settings.extend(["--", "set", "Port", host_interfaces[name], f"other_config:stp-port-num={HOST_PORT}",
                              "--", "set", "Bridge", name, "stp_enable=true", "rstp_enable=false",
                              f"other_config:stp-system-id={bridge['mac']}",
                              f"other_config:stp-priority={bridge['priority']}",
                              "other_config:stp-hello-time=2", "other_config:stp-max-age=20",
                              "other_config:stp-forward-delay=15"])
         started = time.monotonic()
+        if capture:
+            process = subprocess.Popen(["tcpdump", "-i", ports["s1", 2], "-s", "0", "-U",
+                                        "-w", "-", "ether dst 01:80:c2:00:00:00"], stdout=capture)
+            time.sleep(0.5)
+            if process.poll() is not None:
+                raise RuntimeError("tcpdump failed to start")
+            started = time.monotonic()
         net.start()
         ovs(*port_settings, *settings)
         result = verify("normal", config, ports, started)
@@ -171,8 +187,10 @@ def run(case, config):
             if case == "priority_change":
                 ovs("set", "Bridge", "s3", "other_config:stp-priority=4096")
             else:
-                net.configLinkStatus("s1", "s3", "down")
+                net.configLinkStatus("s1", "s2", "down")
+            baseline = result
             result = verify(case, config, ports, started)
+            result["baseline"] = baseline
 
         # Check host-facing ports too before exercising the learned data path.
         deadline = time.monotonic() + 35
@@ -189,25 +207,59 @@ def run(case, config):
         if loss != 0:
             raise RuntimeError(f"{case}: host ping loss was {loss}%")
         result["ping_loss_percent"] = loss
+        result["ping_probes"] = len(host_interfaces) * (len(host_interfaces)-1)
+        result["host_ports"] = {p: status[p] for p in host_interfaces.values()}
         return result
     finally:
-        net.stop()
+        try:
+            if process is not None:
+                import signal
+                process.send_signal(signal.SIGINT)
+                try:
+                    code = process.wait(timeout=6)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                    raise
+                if code:
+                    raise RuntimeError(f"capture exited with {code}")
+        finally:
+            net.stop()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", choices=["all", *EXPECTED], nargs="?", default="all")
     parser.add_argument("--output", type=Path, default=Path("ovs-validation.json"))
+    parser.add_argument("--capture", type=Path, help="s1-eth2 PCAP for link_failure only")
     args = parser.parse_args()
+    if args.capture and args.case != "link_failure":
+        parser.error("--capture requires link_failure")
     if os.geteuid() != 0:
         parser.error("run as root on a dedicated VM with Mininet and OVS installed")
-    config = json.loads((ROOT / "experiments" / "triangle.json").read_text())
+    config = json.loads((ROOT / "experiments" / "five_switch.json").read_text())
     try:
-        existing = set(ovs("list-br").splitlines()) & set(config["bridges"])
-        if existing:
-            parser.error(f"existing bridges would conflict with the lab: {sorted(existing)}")
+        # Mininet normally changes host-wide sysctls via fixLimits during init.
+        import mininet.net as mn
+        if not hasattr(mn, "fixLimits"):
+            raise RuntimeError("Unsupported Mininet init: check fixLimits before running")
+        mn.fixLimits = lambda: None
+        names = set(config["bridges"]) | {f"h{i}" for i in range(1, 6)}
+        reserved = names | {f"{n}-eth{i}" for n in names for i in range(6)}
+        devices = {p.name for p in Path("/sys/class/net").iterdir()}
+        occupied = reserved & (devices | set(ovs("list-br").splitlines())
+                               | set(ovs("--data=bare", "--no-heading", "--columns=name",
+                                         "list", "Interface").splitlines()))
+        if occupied:
+            parser.error(f"lab names already in use: {sorted(occupied)}")
         cases = EXPECTED if args.case == "all" else [args.case]
-        results = [run(case, config) for case in cases]
+        if args.capture:
+            with args.capture.open("xb") as stream:
+                results = [run(args.case, config, stream)]
+            if args.capture.stat().st_size <= 24:
+                raise RuntimeError("empty PCAP")
+        else:
+            results = [run(case, config) for case in cases]
         args.output.write_text(json.dumps(results, indent=2) + "\n")
     except (RuntimeError, ImportError, OSError) as error:
         parser.exit(1, f"{error}\n")

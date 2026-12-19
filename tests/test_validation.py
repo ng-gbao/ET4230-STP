@@ -195,6 +195,6 @@ def test_repeated_experiments_export_identical_artifacts(tmp_path):
     export(results_a, first)
     export(results_b, second)
     assert comparison(results_a) == comparison(results_b)
-    assert {path.name for path in first.iterdir()} == {"summary.csv", "summary.json", "ports.csv"}
+    assert {path.name for path in first.iterdir()} == {"summary.csv", "summary.json", "ports.csv", "timeline.csv"}
     for path in first.iterdir():
         assert path.read_bytes() == (second / path.name).read_bytes()

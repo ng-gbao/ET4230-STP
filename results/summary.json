@@ -8,7 +8,7 @@
     "observed_until_ms": 90000,
     "stability_window_ms": 20000,
     "baseline_convergence_ms": null,
-    "control_convergence_ms": 20,
+    "control_convergence_ms": 30,
     "port_state_convergence_ms": 30000,
     "convergence_ms": 30000,
     "connectivity_restoration_ms": 30000,
@@ -21,7 +21,12 @@
     "path_costs": {
       "s1-s2": 19,
       "s1-s3": 19,
-      "s2-s3": 19
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
@@ -91,6 +96,38 @@
       {
         "time_ms": 0,
         "kind": "port_role",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
         "bridge": "s3",
         "port": 1,
         "previous": "disabled",
@@ -117,6 +154,134 @@
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
         "previous": "disabled",
         "state": "listening"
       },
@@ -148,6 +313,38 @@
         "time_ms": 10,
         "kind": "port_role",
         "bridge": "s3",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s5",
         "port": 1,
         "previous": "designated",
         "role": "root"
@@ -165,6 +362,70 @@
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
         "previous": "listening",
         "state": "blocking"
       },
@@ -203,7 +464,63 @@
       {
         "time_ms": 15000,
         "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
         "bridge": "s3",
+        "port": 1,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 1,
         "previous": "listening",
         "state": "learning"
@@ -243,7 +560,63 @@
       {
         "time_ms": 30000,
         "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
         "bridge": "s3",
+        "port": 1,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 1,
         "previous": "learning",
         "state": "forwarding"
@@ -267,6 +640,18 @@
         "bridge_id": "32768/02:00:00:00:00:03",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 19,
+        "root_port": 1
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
         "root_port": 1
       }
     },
@@ -304,6 +689,22 @@
         "state": "forwarding"
       },
       {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
         "bridge": "s3",
         "port": 1,
         "peer": "s1",
@@ -318,24 +719,92 @@
         "peer_port": 2,
         "role": "alternate",
         "state": "blocking"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
       }
     ],
     "state_counts": {
-      "forwarding": 5,
-      "blocking": 1,
+      "forwarding": 12,
+      "blocking": 4,
       "disabled": 0,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
       "s1-s2",
-      "s1-s3"
+      "s1-s3",
+      "s2-s4",
+      "s2-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,
@@ -351,9 +820,9 @@
     "stability_window_ms": 20000,
     "baseline_convergence_ms": 30000,
     "control_convergence_ms": 20,
-    "port_state_convergence_ms": 30000,
-    "convergence_ms": 30000,
-    "connectivity_restoration_ms": 30000,
+    "port_state_convergence_ms": 30010,
+    "convergence_ms": 30010,
+    "connectivity_restoration_ms": 30010,
     "timers_ms": {
       "hello": 2000,
       "max_age": 20000,
@@ -363,7 +832,12 @@
     "path_costs": {
       "s1-s2": 19,
       "s1-s3": 19,
-      "s2-s3": 19
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
@@ -446,6 +920,86 @@
         "role": "root"
       },
       {
+        "time_ms": 90010,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "4096/02:00:00:00:00:03",
+        "root_cost": 19,
+        "root_port": 2
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "alternate",
+        "role": "root"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "blocking",
+        "state": "listening"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "4096/02:00:00:00:00:03",
+        "root_cost": 19,
+        "root_port": 2
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "alternate",
+        "role": "root"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "blocking",
+        "state": "listening"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "alternate",
+        "role": "designated"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "blocking",
+        "state": "listening"
+      },
+      {
         "time_ms": 90020,
         "kind": "port_role",
         "bridge": "s2",
@@ -462,6 +1016,54 @@
         "state": "blocking"
       },
       {
+        "time_ms": 90020,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "forwarding",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "forwarding",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
         "time_ms": 105000,
         "kind": "port_state",
         "bridge": "s3",
@@ -470,9 +1072,41 @@
         "state": "learning"
       },
       {
+        "time_ms": 105010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 105010,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
         "time_ms": 120000,
         "kind": "port_state",
         "bridge": "s3",
+        "port": 2,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 120010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 120010,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 2,
         "previous": "learning",
         "state": "forwarding"
@@ -496,6 +1130,18 @@
           "bridge_id": "32768/02:00:00:00:00:03",
           "root_id": "32768/02:00:00:00:00:01",
           "root_cost": 19,
+          "root_port": 1
+        },
+        "s4": {
+          "bridge_id": "32768/02:00:00:00:00:04",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
+          "root_port": 1
+        },
+        "s5": {
+          "bridge_id": "32768/02:00:00:00:00:05",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
           "root_port": 1
         }
       },
@@ -533,6 +1179,22 @@
           "state": "forwarding"
         },
         {
+          "bridge": "s2",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s2",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
           "bridge": "s3",
           "port": 1,
           "peer": "s1",
@@ -547,24 +1209,92 @@
           "peer_port": 2,
           "role": "alternate",
           "state": "blocking"
+        },
+        {
+          "bridge": "s3",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s3",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 3,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s4",
+          "port": 3,
+          "peer": "s5",
+          "peer_port": 3,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 4,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 4,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s5",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
         }
       ],
       "state_counts": {
-        "forwarding": 5,
-        "blocking": 1,
+        "forwarding": 12,
+        "blocking": 4,
         "disabled": 0,
         "listening": 0,
         "learning": 0
       },
       "forwarding_links": [
         "s1-s2",
-        "s1-s3"
+        "s1-s3",
+        "s2-s4",
+        "s2-s5"
       ],
       "components": [
         [
           "s1",
           "s2",
-          "s3"
+          "s3",
+          "s4",
+          "s5"
         ]
       ],
       "connected": true,
@@ -588,6 +1318,18 @@
         "root_id": "4096/02:00:00:00:00:03",
         "root_cost": 0,
         "root_port": null
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "4096/02:00:00:00:00:03",
+        "root_cost": 19,
+        "root_port": 2
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
+        "root_id": "4096/02:00:00:00:00:03",
+        "root_cost": 19,
+        "root_port": 2
       }
     },
     "ports": [
@@ -624,6 +1366,22 @@
         "state": "forwarding"
       },
       {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
         "bridge": "s3",
         "port": 1,
         "peer": "s1",
@@ -638,24 +1396,92 @@
         "peer_port": 2,
         "role": "designated",
         "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
       }
     ],
     "state_counts": {
-      "forwarding": 5,
-      "blocking": 1,
+      "forwarding": 12,
+      "blocking": 4,
       "disabled": 0,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
       "s1-s3",
-      "s2-s3"
+      "s2-s3",
+      "s3-s4",
+      "s3-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,
@@ -670,10 +1496,10 @@
     "observed_until_ms": 180000,
     "stability_window_ms": 20000,
     "baseline_convergence_ms": 30000,
-    "control_convergence_ms": 0,
-    "port_state_convergence_ms": 30000,
-    "convergence_ms": 30000,
-    "connectivity_restoration_ms": 30000,
+    "control_convergence_ms": 30,
+    "port_state_convergence_ms": 30010,
+    "convergence_ms": 30010,
+    "connectivity_restoration_ms": 30010,
     "timers_ms": {
       "hello": 2000,
       "max_age": 20000,
@@ -683,20 +1509,25 @@
     "path_costs": {
       "s1-s2": 19,
       "s1-s3": 19,
-      "s2-s3": 19
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
         "time_ms": 90000,
         "kind": "link",
-        "link": "s1-s3",
+        "link": "s1-s2",
         "up": false
       },
       {
         "time_ms": 90000,
         "kind": "port_role",
         "bridge": "s1",
-        "port": 2,
+        "port": 1,
         "previous": "designated",
         "role": "disabled"
       },
@@ -704,22 +1535,22 @@
         "time_ms": 90000,
         "kind": "port_state",
         "bridge": "s1",
-        "port": 2,
+        "port": 1,
         "previous": "forwarding",
         "state": "disabled"
       },
       {
         "time_ms": 90000,
         "kind": "root_selection",
-        "bridge": "s3",
-        "root_id": "32768/02:00:00:00:00:01",
-        "root_cost": 38,
-        "root_port": 2
+        "bridge": "s2",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 0,
+        "root_port": null
       },
       {
         "time_ms": 90000,
         "kind": "port_role",
-        "bridge": "s3",
+        "bridge": "s2",
         "port": 1,
         "previous": "root",
         "role": "disabled"
@@ -727,21 +1558,21 @@
       {
         "time_ms": 90000,
         "kind": "port_state",
-        "bridge": "s3",
+        "bridge": "s2",
         "port": 1,
         "previous": "forwarding",
         "state": "disabled"
       },
       {
-        "time_ms": 90000,
+        "time_ms": 90010,
         "kind": "port_role",
         "bridge": "s3",
         "port": 2,
         "previous": "alternate",
-        "role": "root"
+        "role": "designated"
       },
       {
-        "time_ms": 90000,
+        "time_ms": 90010,
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
@@ -749,7 +1580,119 @@
         "state": "listening"
       },
       {
-        "time_ms": 105000,
+        "time_ms": 90010,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "alternate",
+        "role": "root"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "blocking",
+        "state": "listening"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "alternate",
+        "role": "root"
+      },
+      {
+        "time_ms": 90010,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "blocking",
+        "state": "listening"
+      },
+      {
+        "time_ms": 90020,
+        "kind": "root_selection",
+        "bridge": "s2",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      {
+        "time_ms": 90020,
+        "kind": "port_role",
+        "bridge": "s2",
+        "port": 2,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 90030,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 90030,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "forwarding",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 90030,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 90030,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "forwarding",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 105010,
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
@@ -757,9 +1700,41 @@
         "state": "learning"
       },
       {
-        "time_ms": 120000,
+        "time_ms": 105010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 105010,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 120010,
         "kind": "port_state",
         "bridge": "s3",
+        "port": 2,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 120010,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 120010,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 2,
         "previous": "learning",
         "state": "forwarding"
@@ -783,6 +1758,18 @@
           "bridge_id": "32768/02:00:00:00:00:03",
           "root_id": "32768/02:00:00:00:00:01",
           "root_cost": 19,
+          "root_port": 1
+        },
+        "s4": {
+          "bridge_id": "32768/02:00:00:00:00:04",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
+          "root_port": 1
+        },
+        "s5": {
+          "bridge_id": "32768/02:00:00:00:00:05",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
           "root_port": 1
         }
       },
@@ -820,6 +1807,22 @@
           "state": "forwarding"
         },
         {
+          "bridge": "s2",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s2",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
           "bridge": "s3",
           "port": 1,
           "peer": "s1",
@@ -834,24 +1837,92 @@
           "peer_port": 2,
           "role": "alternate",
           "state": "blocking"
+        },
+        {
+          "bridge": "s3",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s3",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 3,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s4",
+          "port": 3,
+          "peer": "s5",
+          "peer_port": 3,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 4,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 4,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s5",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
         }
       ],
       "state_counts": {
-        "forwarding": 5,
-        "blocking": 1,
+        "forwarding": 12,
+        "blocking": 4,
         "disabled": 0,
         "listening": 0,
         "learning": 0
       },
       "forwarding_links": [
         "s1-s2",
-        "s1-s3"
+        "s1-s3",
+        "s2-s4",
+        "s2-s5"
       ],
       "components": [
         [
           "s1",
           "s2",
-          "s3"
+          "s3",
+          "s4",
+          "s5"
         ]
       ],
       "connected": true,
@@ -867,11 +1938,23 @@
       "s2": {
         "bridge_id": "32768/02:00:00:00:00:02",
         "root_id": "32768/02:00:00:00:00:01",
-        "root_cost": 19,
-        "root_port": 1
+        "root_cost": 38,
+        "root_port": 2
       },
       "s3": {
         "bridge_id": "32768/02:00:00:00:00:03",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 38,
         "root_port": 2
@@ -883,30 +1966,46 @@
         "port": 1,
         "peer": "s2",
         "peer_port": 1,
-        "role": "designated",
-        "state": "forwarding"
+        "role": "disabled",
+        "state": "disabled"
       },
       {
         "bridge": "s1",
         "port": 2,
         "peer": "s3",
         "peer_port": 1,
-        "role": "disabled",
-        "state": "disabled"
+        "role": "designated",
+        "state": "forwarding"
       },
       {
         "bridge": "s2",
         "port": 1,
         "peer": "s1",
         "peer_port": 1,
-        "role": "root",
-        "state": "forwarding"
+        "role": "disabled",
+        "state": "disabled"
       },
       {
         "bridge": "s2",
         "port": 2,
         "peer": "s3",
         "peer_port": 2,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
         "role": "designated",
         "state": "forwarding"
       },
@@ -915,34 +2014,102 @@
         "port": 1,
         "peer": "s1",
         "peer_port": 2,
-        "role": "disabled",
-        "state": "disabled"
+        "role": "root",
+        "state": "forwarding"
       },
       {
         "bridge": "s3",
         "port": 2,
         "peer": "s2",
         "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
         "role": "root",
         "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
       }
     ],
     "state_counts": {
-      "forwarding": 4,
-      "blocking": 0,
+      "forwarding": 11,
+      "blocking": 3,
       "disabled": 2,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
-      "s1-s2",
-      "s2-s3"
+      "s1-s3",
+      "s2-s3",
+      "s3-s4",
+      "s3-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,
@@ -970,44 +2137,49 @@
     "path_costs": {
       "s1-s2": 19,
       "s1-s3": 19,
-      "s2-s3": 19
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
         "time_ms": 90000,
         "kind": "link",
-        "link": "s2-s3",
+        "link": "s4-s5",
         "up": false
       },
       {
         "time_ms": 90000,
         "kind": "port_role",
-        "bridge": "s2",
-        "port": 2,
+        "bridge": "s4",
+        "port": 3,
         "previous": "designated",
         "role": "disabled"
       },
       {
         "time_ms": 90000,
         "kind": "port_state",
-        "bridge": "s2",
-        "port": 2,
+        "bridge": "s4",
+        "port": 3,
         "previous": "forwarding",
         "state": "disabled"
       },
       {
         "time_ms": 90000,
         "kind": "port_role",
-        "bridge": "s3",
-        "port": 2,
+        "bridge": "s5",
+        "port": 3,
         "previous": "alternate",
         "role": "disabled"
       },
       {
         "time_ms": 90000,
         "kind": "port_state",
-        "bridge": "s3",
-        "port": 2,
+        "bridge": "s5",
+        "port": 3,
         "previous": "blocking",
         "state": "disabled"
       }
@@ -1030,6 +2202,18 @@
           "bridge_id": "32768/02:00:00:00:00:03",
           "root_id": "32768/02:00:00:00:00:01",
           "root_cost": 19,
+          "root_port": 1
+        },
+        "s4": {
+          "bridge_id": "32768/02:00:00:00:00:04",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
+          "root_port": 1
+        },
+        "s5": {
+          "bridge_id": "32768/02:00:00:00:00:05",
+          "root_id": "32768/02:00:00:00:00:01",
+          "root_cost": 38,
           "root_port": 1
         }
       },
@@ -1067,6 +2251,22 @@
           "state": "forwarding"
         },
         {
+          "bridge": "s2",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s2",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 1,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
           "bridge": "s3",
           "port": 1,
           "peer": "s1",
@@ -1081,24 +2281,92 @@
           "peer_port": 2,
           "role": "alternate",
           "state": "blocking"
+        },
+        {
+          "bridge": "s3",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s3",
+          "port": 4,
+          "peer": "s5",
+          "peer_port": 2,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 3,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s4",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s4",
+          "port": 3,
+          "peer": "s5",
+          "peer_port": 3,
+          "role": "designated",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 1,
+          "peer": "s2",
+          "peer_port": 4,
+          "role": "root",
+          "state": "forwarding"
+        },
+        {
+          "bridge": "s5",
+          "port": 2,
+          "peer": "s3",
+          "peer_port": 4,
+          "role": "alternate",
+          "state": "blocking"
+        },
+        {
+          "bridge": "s5",
+          "port": 3,
+          "peer": "s4",
+          "peer_port": 3,
+          "role": "alternate",
+          "state": "blocking"
         }
       ],
       "state_counts": {
-        "forwarding": 5,
-        "blocking": 1,
+        "forwarding": 12,
+        "blocking": 4,
         "disabled": 0,
         "listening": 0,
         "learning": 0
       },
       "forwarding_links": [
         "s1-s2",
-        "s1-s3"
+        "s1-s3",
+        "s2-s4",
+        "s2-s5"
       ],
       "components": [
         [
           "s1",
           "s2",
-          "s3"
+          "s3",
+          "s4",
+          "s5"
         ]
       ],
       "connected": true,
@@ -1122,6 +2390,18 @@
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 19,
         "root_port": 1
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
       }
     },
     "ports": [
@@ -1154,8 +2434,24 @@
         "port": 2,
         "peer": "s3",
         "peer_port": 2,
-        "role": "disabled",
-        "state": "disabled"
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
       },
       {
         "bridge": "s3",
@@ -1170,26 +2466,94 @@
         "port": 2,
         "peer": "s2",
         "peer_port": 2,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "disabled",
+        "state": "disabled"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
         "role": "disabled",
         "state": "disabled"
       }
     ],
     "state_counts": {
-      "forwarding": 4,
-      "blocking": 0,
+      "forwarding": 11,
+      "blocking": 3,
       "disabled": 2,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
       "s1-s2",
-      "s1-s3"
+      "s1-s3",
+      "s2-s4",
+      "s2-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,
@@ -1204,7 +2568,7 @@
     "observed_until_ms": 90000,
     "stability_window_ms": 20000,
     "baseline_convergence_ms": null,
-    "control_convergence_ms": 20,
+    "control_convergence_ms": 30,
     "port_state_convergence_ms": 30000,
     "convergence_ms": 30000,
     "connectivity_restoration_ms": 30000,
@@ -1215,9 +2579,14 @@
     },
     "propagation_ms": 10,
     "path_costs": {
-      "s1-s2": 19,
-      "s1-s3": 100,
-      "s2-s3": 19
+      "s1-s2": 100,
+      "s1-s3": 19,
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
@@ -1287,6 +2656,38 @@
       {
         "time_ms": 0,
         "kind": "port_role",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
         "bridge": "s3",
         "port": 1,
         "previous": "disabled",
@@ -1317,25 +2718,137 @@
         "state": "listening"
       },
       {
-        "time_ms": 10,
-        "kind": "root_selection",
-        "bridge": "s2",
-        "root_id": "32768/02:00:00:00:00:01",
-        "root_cost": 19,
-        "root_port": 1
-      },
-      {
-        "time_ms": 10,
+        "time_ms": 0,
         "kind": "port_role",
-        "bridge": "s2",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
         "port": 1,
-        "previous": "designated",
-        "role": "root"
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
       },
       {
         "time_ms": 10,
         "kind": "root_selection",
-        "bridge": "s3",
+        "bridge": "s2",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 100,
         "root_port": 1
@@ -1343,7 +2856,55 @@
       {
         "time_ms": 10,
         "kind": "port_role",
+        "bridge": "s2",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
         "bridge": "s3",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s5",
         "port": 1,
         "previous": "designated",
         "role": "root"
@@ -1351,7 +2912,23 @@
       {
         "time_ms": 20,
         "kind": "root_selection",
-        "bridge": "s3",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 119,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 119,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s2",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 38,
         "root_port": 2
@@ -1359,7 +2936,7 @@
       {
         "time_ms": 20,
         "kind": "port_role",
-        "bridge": "s3",
+        "bridge": "s2",
         "port": 1,
         "previous": "root",
         "role": "alternate"
@@ -1367,7 +2944,7 @@
       {
         "time_ms": 20,
         "kind": "port_state",
-        "bridge": "s3",
+        "bridge": "s2",
         "port": 1,
         "previous": "listening",
         "state": "blocking"
@@ -1375,12 +2952,108 @@
       {
         "time_ms": 20,
         "kind": "port_role",
-        "bridge": "s3",
+        "bridge": "s2",
         "port": 2,
         "previous": "designated",
         "role": "root"
       },
       {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "root",
+        "role": "designated"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
         "time_ms": 15000,
         "kind": "port_state",
         "bridge": "s1",
@@ -1400,7 +3073,7 @@
         "time_ms": 15000,
         "kind": "port_state",
         "bridge": "s2",
-        "port": 1,
+        "port": 2,
         "previous": "listening",
         "state": "learning"
       },
@@ -1408,7 +3081,23 @@
         "time_ms": 15000,
         "kind": "port_state",
         "bridge": "s2",
-        "port": 2,
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 1,
         "previous": "listening",
         "state": "learning"
       },
@@ -1421,6 +3110,46 @@
         "state": "learning"
       },
       {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 15000,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
         "time_ms": 30000,
         "kind": "port_state",
         "bridge": "s1",
@@ -1440,7 +3169,7 @@
         "time_ms": 30000,
         "kind": "port_state",
         "bridge": "s2",
-        "port": 1,
+        "port": 2,
         "previous": "learning",
         "state": "forwarding"
       },
@@ -1448,6 +3177,30 @@
         "time_ms": 30000,
         "kind": "port_state",
         "bridge": "s2",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 1,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s3",
         "port": 2,
         "previous": "learning",
         "state": "forwarding"
@@ -1456,6 +3209,38 @@
         "time_ms": 30000,
         "kind": "port_state",
         "bridge": "s3",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 30000,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 2,
         "previous": "learning",
         "state": "forwarding"
@@ -1472,11 +3257,23 @@
       "s2": {
         "bridge_id": "32768/02:00:00:00:00:02",
         "root_id": "32768/02:00:00:00:00:01",
-        "root_cost": 19,
-        "root_port": 1
+        "root_cost": 38,
+        "root_port": 2
       },
       "s3": {
         "bridge_id": "32768/02:00:00:00:00:03",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 2
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 38,
         "root_port": 2
@@ -1504,14 +3301,30 @@
         "port": 1,
         "peer": "s1",
         "peer_port": 1,
-        "role": "root",
-        "state": "forwarding"
+        "role": "alternate",
+        "state": "blocking"
       },
       {
         "bridge": "s2",
         "port": 2,
         "peer": "s3",
         "peer_port": 2,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
         "role": "designated",
         "state": "forwarding"
       },
@@ -1520,34 +3333,102 @@
         "port": 1,
         "peer": "s1",
         "peer_port": 2,
-        "role": "alternate",
-        "state": "blocking"
+        "role": "root",
+        "state": "forwarding"
       },
       {
         "bridge": "s3",
         "port": 2,
         "peer": "s2",
         "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
         "role": "root",
         "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
       }
     ],
     "state_counts": {
-      "forwarding": 5,
-      "blocking": 1,
+      "forwarding": 12,
+      "blocking": 4,
       "disabled": 0,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
-      "s1-s2",
-      "s2-s3"
+      "s1-s3",
+      "s2-s3",
+      "s3-s4",
+      "s3-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,
@@ -1562,7 +3443,7 @@
     "observed_until_ms": 90000,
     "stability_window_ms": 20000,
     "baseline_convergence_ms": null,
-    "control_convergence_ms": 20,
+    "control_convergence_ms": 30,
     "port_state_convergence_ms": 24000,
     "convergence_ms": 24000,
     "connectivity_restoration_ms": 24000,
@@ -1575,7 +3456,12 @@
     "path_costs": {
       "s1-s2": 19,
       "s1-s3": 19,
-      "s2-s3": 19
+      "s2-s3": 19,
+      "s2-s4": 19,
+      "s2-s5": 19,
+      "s3-s4": 19,
+      "s3-s5": 19,
+      "s4-s5": 19
     },
     "timeline": [
       {
@@ -1645,6 +3531,38 @@
       {
         "time_ms": 0,
         "kind": "port_role",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
         "bridge": "s3",
         "port": 1,
         "previous": "disabled",
@@ -1671,6 +3589,134 @@
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 1,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "disabled",
+        "state": "listening"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "disabled",
+        "role": "designated"
+      },
+      {
+        "time_ms": 0,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
         "previous": "disabled",
         "state": "listening"
       },
@@ -1702,6 +3748,38 @@
         "time_ms": 10,
         "kind": "port_role",
         "bridge": "s3",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "designated",
+        "role": "root"
+      },
+      {
+        "time_ms": 10,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:02",
+        "root_cost": 19,
+        "root_port": 1
+      },
+      {
+        "time_ms": 10,
+        "kind": "port_role",
+        "bridge": "s5",
         "port": 1,
         "previous": "designated",
         "role": "root"
@@ -1719,6 +3797,70 @@
         "kind": "port_state",
         "bridge": "s3",
         "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s4",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "root_selection",
+        "bridge": "s5",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 20,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 2,
+        "previous": "listening",
+        "state": "blocking"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_role",
+        "bridge": "s5",
+        "port": 3,
+        "previous": "designated",
+        "role": "alternate"
+      },
+      {
+        "time_ms": 30,
+        "kind": "port_state",
+        "bridge": "s5",
+        "port": 3,
         "previous": "listening",
         "state": "blocking"
       },
@@ -1757,7 +3899,63 @@
       {
         "time_ms": 12000,
         "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
         "bridge": "s3",
+        "port": 1,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "listening",
+        "state": "learning"
+      },
+      {
+        "time_ms": 12000,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 1,
         "previous": "listening",
         "state": "learning"
@@ -1797,7 +3995,63 @@
       {
         "time_ms": 24000,
         "kind": "port_state",
+        "bridge": "s2",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s2",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
         "bridge": "s3",
+        "port": 1,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s3",
+        "port": 4,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 1,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s4",
+        "port": 3,
+        "previous": "learning",
+        "state": "forwarding"
+      },
+      {
+        "time_ms": 24000,
+        "kind": "port_state",
+        "bridge": "s5",
         "port": 1,
         "previous": "learning",
         "state": "forwarding"
@@ -1821,6 +4075,18 @@
         "bridge_id": "32768/02:00:00:00:00:03",
         "root_id": "32768/02:00:00:00:00:01",
         "root_cost": 19,
+        "root_port": 1
+      },
+      "s4": {
+        "bridge_id": "32768/02:00:00:00:00:04",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
+        "root_port": 1
+      },
+      "s5": {
+        "bridge_id": "32768/02:00:00:00:00:05",
+        "root_id": "32768/02:00:00:00:00:01",
+        "root_cost": 38,
         "root_port": 1
       }
     },
@@ -1858,6 +4124,22 @@
         "state": "forwarding"
       },
       {
+        "bridge": "s2",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s2",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 1,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
         "bridge": "s3",
         "port": 1,
         "peer": "s1",
@@ -1872,24 +4154,92 @@
         "peer_port": 2,
         "role": "alternate",
         "state": "blocking"
+      },
+      {
+        "bridge": "s3",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s3",
+        "port": 4,
+        "peer": "s5",
+        "peer_port": 2,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 3,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s4",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s4",
+        "port": 3,
+        "peer": "s5",
+        "peer_port": 3,
+        "role": "designated",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 1,
+        "peer": "s2",
+        "peer_port": 4,
+        "role": "root",
+        "state": "forwarding"
+      },
+      {
+        "bridge": "s5",
+        "port": 2,
+        "peer": "s3",
+        "peer_port": 4,
+        "role": "alternate",
+        "state": "blocking"
+      },
+      {
+        "bridge": "s5",
+        "port": 3,
+        "peer": "s4",
+        "peer_port": 3,
+        "role": "alternate",
+        "state": "blocking"
       }
     ],
     "state_counts": {
-      "forwarding": 5,
-      "blocking": 1,
+      "forwarding": 12,
+      "blocking": 4,
       "disabled": 0,
       "listening": 0,
       "learning": 0
     },
     "forwarding_links": [
       "s1-s2",
-      "s1-s3"
+      "s1-s3",
+      "s2-s4",
+      "s2-s5"
     ],
     "components": [
       [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4",
+        "s5"
       ]
     ],
     "connected": true,

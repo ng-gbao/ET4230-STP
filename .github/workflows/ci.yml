@@ -29,10 +29,12 @@ jobs:
       - name: Regenerate and verify experiment artifacts
         run: |
           out="$RUNNER_TEMP/stp-report/experiments"
-          python -m stp.experiments --config experiments/triangle.json --output "$out"
+          python -m stp.experiments --config experiments/five_switch.json --output "$out"
           python -m json.tool "$out/summary.json" >/dev/null
           python -m stp.plot --input "$out/summary.json" --output "$out/comparison.svg"
-          for artifact in summary.json summary.csv ports.csv comparison.svg; do
+          python -m stp.figures --input "$out/summary.json" --output "$out/trees.svg"
+          cmp plots/trees.svg "$out/trees.svg"
+          for artifact in summary.json summary.csv ports.csv timeline.csv comparison.svg; do
             cmp "results/$artifact" "$out/$artifact"
           done
       - name: Upload test report and simulation artifacts

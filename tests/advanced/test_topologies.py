@@ -162,3 +162,38 @@ def test_seeded_topologies_against_reference(seed, scenario):
 
     sim.run(270000)
     assert assert_final_state(sim, bridges, links) == active
+
+
+@pytest.mark.parametrize("index", range(6))
+def test_five_switch_oracle(index):
+    import json
+    from pathlib import Path
+    from stp.simulator import Timers
+    from ubuntu.validate_stp import EXPECTED, HOST_PORT
+
+    cfg = json.loads((Path(__file__).parents[2] / "experiments/five_switch.json").read_text())
+    case = cfg["experiments"][index]
+    bridges, links = cfg["bridges"], cfg["links"]
+    assert len(bridges) == 5 and len(links) == 8
+    for link in links:
+        assert HOST_PORT not in (link[2], link[4])
+        link[5] = case.get("path_costs", {}).get(link[0], link[5])
+    sim = Simulation(bridges, links, cfg["propagation_ms"], timers=Timers(**case.get("timers", {})))
+    sim.run(cfg["phase_ms"])
+    down = set()
+    if "priority" in case:
+        b, value = case["priority"]
+        sim.set_priority(b, value)
+        bridges[b]["priority"] = value
+    if "fail_link" in case:
+        down.add(case["fail_link"])
+        sim.set_link(case["fail_link"], False)
+    sim.run(2 * cfg["phase_ms"])
+    assert_final_state(sim, bridges, links, down)
+    if case["name"] in EXPECTED:
+        root, priority, costs, roles = EXPECTED[case["name"]]
+        snapshot = sim.snapshot()
+        assert root == case["expect_root"] and priority == bridges[root]["priority"]
+        assert costs == {b: row["root_cost"] for b, row in snapshot["bridges"].items()}
+        for port in snapshot["ports"]:
+            assert roles[port["bridge"]][port["port"] - 1] == port["role"]

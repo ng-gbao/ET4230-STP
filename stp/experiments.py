@@ -130,6 +130,15 @@ def export(results, output):
         for result in results:
             writer.writerow({key: result.get(key, result["state_counts"].get(key)) for key in fields})
 
+    with (output / "timeline.csv").open("w", newline="", encoding="utf-8") as stream:
+        fields = sorted({k for row in results for event in row["timeline"] for k in event})
+        writer = csv.DictWriter(stream, ["experiment", "elapsed_ms", *fields], lineterminator="\n")
+        writer.writeheader()
+        for row in results:
+            for event in row["timeline"]:
+                writer.writerow(dict(event, experiment=row["experiment"],
+                                     elapsed_ms=event["time_ms"]-row["trigger_ms"]))
+
     with (output / "ports.csv").open("w", newline="", encoding="utf-8") as stream:
         fields = ("experiment", "bridge", "port", "peer", "peer_port", "role", "state")
         writer = csv.DictWriter(stream, fields, lineterminator="\n")
@@ -141,7 +150,7 @@ def export(results, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("experiments/triangle.json"))
+    parser.add_argument("--config", type=Path, default=Path("experiments/five_switch.json"))
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     results = run(json.loads(args.config.read_text(encoding="utf-8")))
