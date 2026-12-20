@@ -1,0 +1,10 @@
+run,case,root,sampled_seconds,loss_percent,edges
+run-1,normal,8000.020000000001,52.967,0.0,s1-s2 s1-s3 s2-s4 s2-s5
+run-1,priority_change,1000.020000000003,31.444,0.0,s1-s3 s2-s3 s3-s4 s3-s5
+run-1,link_failure,8000.020000000001,50.359,0.0,s1-s3 s2-s3 s3-s4 s3-s5
+run-2,normal,8000.020000000001,52.405,0.0,s1-s2 s1-s3 s2-s4 s2-s5
+run-2,priority_change,1000.020000000003,31.015,0.0,s1-s3 s2-s3 s3-s4 s3-s5
+run-2,link_failure,8000.020000000001,48.904,0.0,s1-s3 s2-s3 s3-s4 s3-s5
+run-3,normal,8000.020000000001,51.295,0.0,s1-s2 s1-s3 s2-s4 s2-s5
+run-3,priority_change,1000.020000000003,31.445,0.0,s1-s3 s2-s3 s3-s4 s3-s5
+run-3,link_failure,8000.020000000001,49.041,0.0,s1-s3 s2-s3 s3-s4 s3-s5

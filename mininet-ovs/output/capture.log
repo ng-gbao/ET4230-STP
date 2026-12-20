@@ -1,0 +1,13 @@
+link_failure: building Mininet topology and waiting for a stable baseline
+tcpdump: listening on s1-eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+link_failure: applying scenario change
+*** Ping: testing ping reachability
+h1 -> h2 h3 h4 h5 
+h2 -> h1 h3 h4 h5 
+h3 -> h1 h2 h4 h5 
+h4 -> h1 h2 h3 h5 
+h5 -> h1 h2 h3 h4 
+*** Results: 0% dropped (20/20 received)
+117 packets captured
+118 packets received by filter
+0 packets dropped by kernel
