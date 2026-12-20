@@ -5,7 +5,26 @@ This project studies loop prevention in Layer 2 networks using Classic Spanning 
 - A custom distributed, discrete-event Python simulator that models BPDU exchange, bridge and port elections, and convergence in simulated milliseconds.
 - A Mininet + Open vSwitch (OVS) lab that executes Classic STP using OVS and the Linux networking stack, verifies settled states and host reachability, and captures real BPDUs.
 
-See [Ubuntu instructions](docs/ubuntu.md) for runtime evidence collection. Python results and mocked harness tests are available below.
+The completed five-switch experiments and their original evidence are included. See [technical validation](docs/validation.md) for report-ready results and [Ubuntu instructions](docs/ubuntu.md) for reproduction.
+
+## Repository structure
+
+- [experiments/](experiments/) — shared topology and scenario configuration.
+- [python-simu/](python-simu/) — simulator, visualization, and recorded outputs.
+- [mininet-ovs/](mininet-ovs/) — OVS harness, exporter, and original Ubuntu evidence.
+- [tests/](tests/) — independent oracle, simulator and mocked harness tests.
+- [screenshots/](screenshots/) — supplementary terminal and Wireshark evidence.
+- [docs/](docs/) — technical validation and reproduction instructions.
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — current project status.
+
+## Reproduce the OVS experiment
+
+On a prepared Ubuntu lab VM, run `sudo bash mininet-ovs/run_all.sh 3` from the repository root. The script creates a private evidence directory in `/var/tmp/`. Follow [Ubuntu instructions](docs/ubuntu.md) to check prerequisites, verify checksums and collect evidence safely. The existing checked-in run can be verified directly:
+
+```sh
+(cd mininet-ovs/output && sha256sum -c checksums.sha256)
+```
+
 
 ## Reproduce the simulation
 
@@ -40,6 +59,29 @@ Each settled tree has four active edges. With equal costs, s4 and s5 select s2 o
 ![Settled trees and port events](python-simu/output/trees.svg)
 
 ![Simulation comparison](python-simu/output/comparison.png)
+
+## Verified OVS results
+
+All three repetitions agree with Python on settled bridge election, root costs, port roles and states, and forwarding trees. The separate capture run also agrees. Each of the ten cases received 20/20 post-convergence pings. Every final inter-switch tree contains four links.
+
+| Scenario | Python (s) | OVS minimum (s) | OVS mean (s) | OVS maximum (s) | Sample SD (s) |
+|---|---:|---:|---:|---:|---:|
+| Normal | 30.000 | 51.295 | 52.222 | 52.967 | 0.851 |
+| Priority change | 30.010 | 31.015 | 31.301 | 31.445 | 0.248 |
+| Link failure | 30.010 | 48.904 | 49.435 | 50.359 | 0.803 |
+
+Python uses simulated event time. OVS uses sampled wall-clock time. The OVS timeline shows extra blocking periods before listening and learning in startup and link failure. The PCAP records 117 Classic STP frames (109 Configuration and 8 TCN), with 1-second advertised Hello Time after configuration despite a 2-second request. See [validation](docs/validation.md) for interpretation and limitations.
+
+## Evidence guide
+
+| Evidence | Files |
+|---|---|
+| Python root, costs, roles, timing and graph results | [JSON](python-simu/output/summary.json), [CSV](python-simu/output/summary.csv), [ports](python-simu/output/ports.csv), [timeline](python-simu/output/timeline.csv) |
+| Python automated validation | [JUnit report](python-simu/output/pytest.xml), [checksums](python-simu/output/checksums.sha256) |
+| OVS original repetitions and ping logs | [Run 1](mininet-ovs/output/run-1.json), [Run 2](mininet-ovs/output/run-2.json), [Run 3](mininet-ovs/output/run-3.json), [logs and checksums](mininet-ovs/output/) |
+| OVS measurements and comparison | [summary](mininet-ovs/output/ovs-summary.csv), [statistics](mininet-ovs/output/ovs-statistics.csv), [ports](mininet-ovs/output/ovs-ports.csv), [timeline](mininet-ovs/output/ovs-timeline.csv) |
+| Wire evidence and provenance | [PCAP](mininet-ovs/output/stp.pcap), [capture JSON](mininet-ovs/output/capture.json), [capture log](mininet-ovs/output/capture.log), [environment](mininet-ovs/output/environment.txt) |
+| Screenshots | [OVS results](screenshots/terminal-ovs-results.png), [pingAll](screenshots/terminal-pingall.png), [Configuration BPDU](screenshots/wireshark-configuration-bpdu.png), [TCN BPDU](screenshots/wireshark-tcn-bpdu.png) |
 
 ## How the simulation works
 

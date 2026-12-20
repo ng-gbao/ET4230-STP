@@ -20,7 +20,7 @@ trap finish EXIT
 {
     date -u
     git -c safe.directory="$PWD" rev-parse HEAD
-    git -c safe.directory="$PWD" status --short -- mininet-ovs experiments
+    git --no-optional-locks -c safe.directory="$PWD" status --short -- mininet-ovs experiments
     /usr/bin/python3 -V
     ovs-vsctl --version
     mn --version
