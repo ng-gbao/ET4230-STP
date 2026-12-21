@@ -91,9 +91,9 @@ The first two Configuration BPDUs use initial bridge identifiers and advertise H
 
 ### Supplementary screenshots
 
-- [Terminal OVS results](../screenshots/terminal-ovs-results.png) shows the summary and statistics CSVs.
-- [Terminal pingAll](../screenshots/terminal-pingall.png) shows the three successful post-convergence probes in run 1.
-- [Wireshark Configuration BPDU](../screenshots/wireshark-configuration-bpdu.png) shows frame 20 decoded fields.
-- [Wireshark TCN BPDU](../screenshots/wireshark-tcn-bpdu.png) shows frames 112–115 and the selected TCN. The original PCAP supplies the acknowledgment flag values.
+- [Terminal OVS results](../report-figures/screenshots/terminal-ovs-results.png) shows the summary and statistics CSVs.
+- [Terminal pingAll](../report-figures/screenshots/terminal-pingall.png) shows the three successful post-convergence probes in run 1.
+- [Wireshark Configuration BPDU](../report-figures/screenshots/wireshark-configuration-bpdu.png) shows frame 20 decoded fields.
+- [Wireshark TCN BPDU](../report-figures/screenshots/wireshark-tcn-bpdu.png) shows frames 112–115 and the selected TCN. The original PCAP supplies the acknowledgment flag values.
 
 The original CSV, JSON, logs and PCAP remain the primary evidence. Post-convergence reachability and settled four-link trees establish the final state; transient packet loss and transient loops require different measurements. OVS polls sequentially, so exact ordering within a polling round is unresolved. Three repetitions characterize this VM and workload, with limited statistical generalizability. No RSTP experiments or hardware measurements were performed.

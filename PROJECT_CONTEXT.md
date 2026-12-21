@@ -8,4 +8,6 @@ Simulation convergence is measured in event time; OVS convergence is the first m
 
 Evidence establishes settled topology and reachability. Continuous packet loss, transient loops and full protocol conformance were outside the measurements. The simulator abstracts BPDU age and timer behavior and omits wire serialization and data-plane learning. The capture observes one link only.
 
-Use [validation](docs/validation.md) for detailed analysis, [Ubuntu instructions](docs/ubuntu.md) for reproduction and evidence checks, and [screenshots](screenshots/) for supplementary visual evidence. Original OVS files were captured at revision `88f77ca5b52d418ed92c5b7ef8e5567dc0f913c6`; subsequent maintenance preserves them. The team owns the remaining final report and presentation.
+Use [validation](docs/validation.md) for detailed analysis, [Ubuntu instructions](docs/ubuntu.md) for reproduction and evidence checks, and [screenshots](report-figures/screenshots/) for supplementary visual evidence. Original OVS files were captured at revision `88f77ca5b52d418ed92c5b7ef8e5567dc0f913c6`; subsequent maintenance preserves them. The team owns the remaining final report and presentation.
+
+[Report figures](README.md#regenerate-the-report-figures) use the committed CSV and PCAP evidence. The plotting script writes generated PNGs separately from the original screenshots.

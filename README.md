@@ -13,7 +13,7 @@ The completed five-switch experiments and their original evidence are included. 
 - [python-simu/](python-simu/) — simulator, visualization, and recorded outputs.
 - [mininet-ovs/](mininet-ovs/) — OVS harness, exporter, and original Ubuntu evidence.
 - [tests/](tests/) — independent oracle, simulator and mocked harness tests.
-- [screenshots/](screenshots/) — supplementary terminal and Wireshark evidence.
+- [report-figures/screenshots/](report-figures/screenshots/) — supplementary terminal and Wireshark evidence.
 - [docs/](docs/) — technical validation and reproduction instructions.
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — current project status.
 
@@ -40,6 +40,24 @@ python python-simu/run.py
 Run `python -m pytest -q` for tests alone. Use `python python-simu/run.py --verify` to regenerate the simulation, run tests and refresh the JUnit report and checksums. For a comparison without touching tracked files, use `python python-simu/run.py --output /tmp/stp-results`.
 
 Inspect [summary](python-simu/output/summary.csv), [ports](python-simu/output/ports.csv), [events](python-simu/output/timeline.csv) and [snapshots](python-simu/output/summary.json). Check the committed files before regeneration with `sha256sum -c python-simu/output/checksums.sha256`. PNG bytes depend on the rendering environment.
+
+## Regenerate the report figures
+
+Run from the repository root with Python 3.11 or 3.12.
+
+```bash
+python -m pip install "matplotlib>=3.6" numpy
+python report-figures/generate_figures.py
+```
+
+The [plotting script](report-figures/generate_figures.py) writes four PNGs to `report-figures/output/` using committed data. No Mininet session is required. Git ignores these generated images.
+
+| Figure | Input | What the plot shows |
+| --- | --- | --- |
+| 5.6 | `mininet-ovs/output/ovs-summary.csv` | Individual runs, mean and sample standard deviation |
+| 5.7 | `mininet-ovs/output/ovs-timeline.csv` | Run 1 port states. Each last segment extends 3 s beyond the final sample for visibility only. |
+| 5.8 | `mininet-ovs/output/stp.pcap` | BPDU counts by type and flags |
+| 5.11 | `python-simu/output/summary.csv` and `mininet-ovs/output/ovs-summary.csv` | Simulated time versus mean sampled OVS wall-clock time |
 
 ## Experiments
 
@@ -81,7 +99,7 @@ Python uses simulated event time. OVS uses sampled wall-clock time. The OVS time
 | OVS original repetitions and ping logs | [Run 1](mininet-ovs/output/run-1.json), [Run 2](mininet-ovs/output/run-2.json), [Run 3](mininet-ovs/output/run-3.json), [logs and checksums](mininet-ovs/output/) |
 | OVS measurements and comparison | [summary](mininet-ovs/output/ovs-summary.csv), [statistics](mininet-ovs/output/ovs-statistics.csv), [ports](mininet-ovs/output/ovs-ports.csv), [timeline](mininet-ovs/output/ovs-timeline.csv) |
 | Wire evidence and provenance | [PCAP](mininet-ovs/output/stp.pcap), [capture JSON](mininet-ovs/output/capture.json), [capture log](mininet-ovs/output/capture.log), [environment](mininet-ovs/output/environment.txt) |
-| Screenshots | [OVS results](screenshots/terminal-ovs-results.png), [pingAll](screenshots/terminal-pingall.png), [Configuration BPDU](screenshots/wireshark-configuration-bpdu.png), [TCN BPDU](screenshots/wireshark-tcn-bpdu.png) |
+| Screenshots | [OVS results](report-figures/screenshots/terminal-ovs-results.png), [pingAll](report-figures/screenshots/terminal-pingall.png), [Configuration BPDU](report-figures/screenshots/wireshark-configuration-bpdu.png), [TCN BPDU](report-figures/screenshots/wireshark-tcn-bpdu.png) |
 
 ## How the simulation works
 
