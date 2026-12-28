@@ -1,0 +1,1337 @@
+2026-12-28T15:01:03.839Z|00009|dpif_netlink|INFO|Datapath dispatch mode: per-cpu
+2026-12-28T15:01:03.840Z|00010|ofproto_dpif|INFO|system@ovs-system: Datapath supports recirculation
+2026-12-28T15:01:03.840Z|00011|ofproto_dpif|INFO|system@ovs-system: VLAN header stack length probed as 2
+2026-12-28T15:01:03.840Z|00012|ofproto_dpif|INFO|system@ovs-system: MPLS label stack length probed as 3
+2026-12-28T15:01:03.840Z|00013|ofproto_dpif|INFO|system@ovs-system: Datapath supports truncate action
+2026-12-28T15:01:03.840Z|00014|ofproto_dpif|INFO|system@ovs-system: Datapath supports unique flow ids
+2026-12-28T15:01:03.840Z|00015|ofproto_dpif|INFO|system@ovs-system: Datapath supports clone action
+2026-12-28T15:01:03.840Z|00016|ofproto_dpif|INFO|system@ovs-system: Max sample nesting level probed as 10
+2026-12-28T15:01:03.840Z|00017|ofproto_dpif|INFO|system@ovs-system: Datapath supports eventmask in conntrack action
+2026-12-28T15:01:03.841Z|00018|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_clear action
+2026-12-28T15:01:03.841Z|00019|ofproto_dpif|INFO|system@ovs-system: Max dp_hash algorithm probed to be 1
+2026-12-28T15:01:03.841Z|00020|ofproto_dpif|INFO|system@ovs-system: Datapath supports check_pkt_len action
+2026-12-28T15:01:03.841Z|00021|ofproto_dpif|INFO|system@ovs-system: Datapath supports timeout policy in conntrack action
+2026-12-28T15:01:03.841Z|00022|ofproto_dpif|INFO|system@ovs-system: Datapath supports explicit drop action
+2026-12-28T15:01:03.841Z|00023|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zero_snat
+2026-12-28T15:01:03.841Z|00024|ofproto_dpif|INFO|system@ovs-system: Datapath supports add_mpls action
+2026-12-28T15:01:03.841Z|00025|ofproto_dpif|INFO|system@ovs-system: Datapath supports psample action
+2026-12-28T15:01:03.841Z|00026|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state
+2026-12-28T15:01:03.841Z|00027|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zone
+2026-12-28T15:01:03.841Z|00028|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_mark
+2026-12-28T15:01:03.841Z|00029|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_label
+2026-12-28T15:01:03.841Z|00030|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state_nat
+2026-12-28T15:01:03.841Z|00031|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple
+2026-12-28T15:01:03.841Z|00032|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple6
+2026-12-28T15:01:03.841Z|00033|ofproto_dpif|INFO|system@ovs-system: Datapath does not support IPv6 ND Extensions
+2026-12-28T15:01:03.842Z|00034|ofproto_dpif_upcall|INFO|Overriding n-handler-threads to 5, setting n-revalidator-threads to 2
+2026-12-28T15:01:03.842Z|00035|ofproto_dpif_upcall|INFO|Starting 7 threads
+2026-12-28T15:01:03.852Z|00036|bridge|INFO|bridge s1: added interface s1-eth5 on port 5
+2026-12-28T15:01:03.852Z|00037|bridge|INFO|bridge s1: added interface s1-eth2 on port 2
+2026-12-28T15:01:03.853Z|00038|bridge|INFO|bridge s1: added interface s1-eth1 on port 1
+2026-12-28T15:01:03.853Z|00001|ofproto_dpif_upcall(handler1)|INFO|received packet on unassociated datapath port 2 (no OpenFlow port for datapath port 2)
+2026-12-28T15:01:03.862Z|00039|bridge|INFO|bridge s1: added interface s1 on port 65534
+2026-12-28T15:01:03.864Z|00040|bridge|INFO|bridge s1: using datapath ID 0000000000000001
+2026-12-28T15:01:03.864Z|00041|connmgr|INFO|s1: added service controller "punix:/var/run/openvswitch/s1.mgmt"
+2026-12-28T15:01:03.873Z|00042|stp|DBG|bridge: s1, port: s1-eth5, transmit config bpdu
+2026-12-28T15:01:03.874Z|00043|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:01:03.874Z|00044|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:01:03.884Z|00045|bridge|INFO|bridge s2: added interface s2-eth4 on port 4
+2026-12-28T15:01:03.885Z|00046|bridge|INFO|bridge s2: added interface s2-eth3 on port 3
+2026-12-28T15:01:03.886Z|00047|bridge|INFO|bridge s2: added interface s2-eth2 on port 2
+2026-12-28T15:01:03.887Z|00048|bridge|INFO|bridge s2: added interface s2-eth5 on port 5
+2026-12-28T15:01:03.888Z|00049|bridge|INFO|bridge s2: added interface s2-eth1 on port 1
+2026-12-28T15:01:03.896Z|00050|bridge|INFO|bridge s2: added interface s2 on port 65534
+2026-12-28T15:01:03.897Z|00051|bridge|INFO|bridge s2: using datapath ID 0000000000000002
+2026-12-28T15:01:03.897Z|00052|connmgr|INFO|s2: added service controller "punix:/var/run/openvswitch/s2.mgmt"
+2026-12-28T15:01:03.910Z|00053|stp|DBG|bridge: s2, port: s2-eth4, transmit config bpdu
+2026-12-28T15:01:03.911Z|00054|stp|DBG|bridge: s2, port: s2-eth5, transmit config bpdu
+2026-12-28T15:01:03.911Z|00055|stp|DBG|bridge: s2, port: s2-eth2, transmit config bpdu
+2026-12-28T15:01:03.911Z|00056|stp|DBG|bridge: s2, port: s2-eth3, transmit config bpdu
+2026-12-28T15:01:03.911Z|00057|stp|DBG|bridge: s2, port: s2-eth1, transmit config bpdu
+2026-12-28T15:01:03.911Z|00001|stp(handler4)|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:03.919Z|00058|bridge|INFO|bridge s3: added interface s3-eth5 on port 5
+2026-12-28T15:01:03.920Z|00059|bridge|INFO|bridge s3: added interface s3-eth2 on port 2
+2026-12-28T15:01:03.921Z|00060|bridge|INFO|bridge s3: added interface s3-eth3 on port 3
+2026-12-28T15:01:03.922Z|00061|bridge|INFO|bridge s3: added interface s3-eth1 on port 1
+2026-12-28T15:01:03.922Z|00062|bridge|INFO|bridge s3: added interface s3-eth4 on port 4
+2026-12-28T15:01:03.930Z|00063|bridge|INFO|bridge s3: added interface s3 on port 65534
+2026-12-28T15:01:03.930Z|00064|bridge|INFO|bridge s3: using datapath ID 0000000000000003
+2026-12-28T15:01:03.930Z|00065|connmgr|INFO|s3: added service controller "punix:/var/run/openvswitch/s3.mgmt"
+2026-12-28T15:01:03.941Z|00066|stp|DBG|bridge: s3, port: s3-eth5, transmit config bpdu
+2026-12-28T15:01:03.941Z|00067|stp|DBG|bridge: s3, port: s3-eth1, transmit config bpdu
+2026-12-28T15:01:03.941Z|00068|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:01:03.941Z|00069|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:01:03.941Z|00070|stp|DBG|bridge: s3, port: s3-eth4, transmit config bpdu
+2026-12-28T15:01:03.941Z|00002|stp(handler4)|DBG|bridge: s1, port: s1-eth5, transmit config bpdu pending
+2026-12-28T15:01:03.941Z|00003|stp(handler4)|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:03.941Z|00004|stp(handler4)|DBG|bridge: s2, port: s2-eth4, transmit config bpdu pending
+2026-12-28T15:01:03.941Z|00005|stp(handler4)|DBG|bridge: s2, port: s2-eth5, transmit config bpdu pending
+2026-12-28T15:01:03.941Z|00006|stp(handler4)|DBG|bridge: s2, port: s2-eth3, transmit config bpdu pending
+2026-12-28T15:01:03.941Z|00007|stp(handler4)|DBG|bridge: s2, port: s2-eth1, transmit config bpdu pending
+2026-12-28T15:01:03.950Z|00071|bridge|INFO|bridge s4: added interface s4-eth3 on port 3
+2026-12-28T15:01:03.951Z|00072|bridge|INFO|bridge s4: added interface s4-eth1 on port 1
+2026-12-28T15:01:03.951Z|00073|bridge|INFO|bridge s4: added interface s4-eth5 on port 5
+2026-12-28T15:01:03.952Z|00074|bridge|INFO|bridge s4: added interface s4-eth2 on port 2
+2026-12-28T15:01:03.959Z|00075|bridge|INFO|bridge s4: added interface s4 on port 65534
+2026-12-28T15:01:03.960Z|00076|bridge|INFO|bridge s4: using datapath ID 0000000000000004
+2026-12-28T15:01:03.960Z|00077|connmgr|INFO|s4: added service controller "punix:/var/run/openvswitch/s4.mgmt"
+2026-12-28T15:01:03.969Z|00078|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:03.970Z|00079|stp|DBG|bridge: s4, port: s4-eth5, transmit config bpdu
+2026-12-28T15:01:03.970Z|00080|stp|DBG|bridge: s4, port: s4-eth1, transmit config bpdu
+2026-12-28T15:01:03.970Z|00081|stp|DBG|bridge: s4, port: s4-eth2, transmit config bpdu
+2026-12-28T15:01:03.971Z|00008|stp(handler4)|DBG|bridge: s2, port: s2-eth3, transmit config bpdu pending
+2026-12-28T15:01:03.971Z|00009|stp(handler4)|DBG|bridge: s3, port: s3-eth3, transmit config bpdu pending
+2026-12-28T15:01:03.981Z|00082|bridge|INFO|bridge s5: added interface s5-eth2 on port 2
+2026-12-28T15:01:03.982Z|00083|bridge|INFO|bridge s5: added interface s5-eth5 on port 5
+2026-12-28T15:01:03.983Z|00084|bridge|INFO|bridge s5: added interface s5-eth1 on port 1
+2026-12-28T15:01:03.983Z|00085|bridge|INFO|bridge s5: added interface s5-eth3 on port 3
+2026-12-28T15:01:03.989Z|00001|ofproto_dpif_upcall(handler3)|INFO|received packet on unassociated datapath port 24 (no OpenFlow port for datapath port 24)
+2026-12-28T15:01:03.990Z|00086|bridge|INFO|bridge s5: added interface s5 on port 65534
+2026-12-28T15:01:03.991Z|00087|bridge|INFO|bridge s5: using datapath ID 0000000000000005
+2026-12-28T15:01:03.991Z|00088|connmgr|INFO|s5: added service controller "punix:/var/run/openvswitch/s5.mgmt"
+2026-12-28T15:01:04.002Z|00089|stp|DBG|bridge: s5, port: s5-eth1, transmit config bpdu
+2026-12-28T15:01:04.002Z|00090|stp|DBG|bridge: s5, port: s5-eth2, transmit config bpdu
+2026-12-28T15:01:04.002Z|00091|stp|DBG|bridge: s5, port: s5-eth5, transmit config bpdu
+2026-12-28T15:01:04.002Z|00092|stp|DBG|bridge: s5, port: s5-eth3, transmit config bpdu
+2026-12-28T15:01:04.002Z|00010|stp(handler4)|DBG|bridge: s2, port: s2-eth4, transmit config bpdu pending
+2026-12-28T15:01:04.002Z|00011|stp(handler4)|DBG|bridge: s3, port: s3-eth4, transmit config bpdu pending
+2026-12-28T15:01:04.002Z|00012|stp(handler4)|DBG|bridge: s4, port: s4-eth3, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00093|stp|INFO|s1: detected topology change.
+2026-12-28T15:01:04.021Z|00094|stp|DBG|bridge: s1, port: s1-eth5, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00095|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00096|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00097|stp|INFO|s2: detected topology change.
+2026-12-28T15:01:04.021Z|00098|stp|DBG|bridge: s2, port: s2-eth4, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00099|stp|DBG|bridge: s2, port: s2-eth5, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00100|stp|DBG|bridge: s2, port: s2-eth2, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00101|stp|DBG|bridge: s2, port: s2-eth3, transmit config bpdu pending
+2026-12-28T15:01:04.021Z|00102|stp|DBG|bridge: s2, port: s2-eth1, transmit config bpdu pending
+2026-12-28T15:01:04.847Z|00103|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:01:04.848Z|00002|stp(handler1)|DBG|bridge: s3, port: s3-eth1, transmit config bpdu
+2026-12-28T15:01:04.848Z|00003|stp(handler1)|DBG|bridge: s3, port: s3-eth3, transmit config bpdu pending
+2026-12-28T15:01:04.848Z|00004|stp(handler1)|DBG|bridge: s3, port: s3-eth4, transmit config bpdu
+2026-12-28T15:01:04.848Z|00005|stp(handler1)|DBG|bridge: s3, port: s3-eth5, transmit config bpdu pending
+2026-12-28T15:01:04.848Z|00006|stp(handler1)|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:01:04.848Z|00007|stp(handler1)|DBG|bridge: s5, port: s5-eth1, transmit config bpdu pending
+2026-12-28T15:01:04.848Z|00008|stp(handler1)|DBG|bridge: s5, port: s5-eth3, transmit config bpdu
+2026-12-28T15:01:04.848Z|00009|stp(handler1)|DBG|bridge: s5, port: s5-eth5, transmit config bpdu
+2026-12-28T15:01:04.848Z|00010|stp(handler1)|DBG|bridge: s4, port: s4-eth2, transmit config bpdu
+2026-12-28T15:01:04.848Z|00011|stp(handler1)|DBG|bridge: s4, port: s4-eth3, transmit config bpdu pending
+2026-12-28T15:01:04.848Z|00012|stp(handler1)|DBG|bridge: s4, port: s4-eth5, transmit config bpdu
+2026-12-28T15:01:04.848Z|00013|stp(handler1)|DBG|bridge: s3, port: s3-eth3, transmit config bpdu pending
+2026-12-28T15:01:04.966Z|00104|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:04.967Z|00105|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:01:04.967Z|00106|stp|DBG|bridge: s3, port: s3-eth5, transmit config bpdu
+2026-12-28T15:01:04.967Z|00107|stp|DBG|bridge: s2, port: s2-eth4, transmit config bpdu
+2026-12-28T15:01:04.967Z|00108|stp|DBG|bridge: s2, port: s2-eth5, transmit config bpdu
+2026-12-28T15:01:04.968Z|00014|stp(handler1)|DBG|bridge: s5, port: s5-eth1, transmit config bpdu pending
+2026-12-28T15:01:04.979Z|00109|stp|DBG|bridge: s5, port: s5-eth1, transmit config bpdu
+2026-12-28T15:01:05.984Z|00110|stp|DBG|Dropped 13 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:05.985Z|00111|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:01:05.986Z|00015|stp(handler1)|INFO|s1: detected topology change.
+2026-12-28T15:01:06.992Z|00112|stp|DBG|Dropped 34 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:06.992Z|00113|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:07.994Z|00114|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:07.994Z|00115|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:08.995Z|00116|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:08.995Z|00117|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:09.997Z|00118|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:09.997Z|00119|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:10.999Z|00120|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:10.999Z|00121|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:11.256Z|00122|memory|INFO|peak resident set size grew 113% in last 1146.4 seconds, from 6512 kB to 13872 kB
+2026-12-28T15:01:11.257Z|00123|memory|INFO|handlers:5 idl-cells-Open_vSwitch:1609 ports:26 revalidators:2 rules:25 udpif keys:86
+2026-12-28T15:01:12.001Z|00124|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:12.001Z|00125|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:13.002Z|00126|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:13.002Z|00127|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:14.003Z|00128|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:14.003Z|00129|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:15.004Z|00130|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:15.004Z|00131|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:16.005Z|00132|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:16.005Z|00133|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:17.007Z|00134|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:17.007Z|00135|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:18.009Z|00136|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:18.009Z|00137|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:19.010Z|00138|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:19.010Z|00139|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:20.024Z|00140|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:20.024Z|00141|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:21.037Z|00142|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:21.037Z|00143|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:22.044Z|00144|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:22.045Z|00145|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:23.047Z|00146|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:23.047Z|00147|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:24.048Z|00148|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:24.048Z|00149|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:25.050Z|00150|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:25.050Z|00151|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:26.057Z|00152|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:26.057Z|00153|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:27.059Z|00154|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:27.059Z|00155|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:28.060Z|00156|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:28.060Z|00157|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:29.066Z|00158|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:29.066Z|00159|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:30.067Z|00160|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:30.067Z|00161|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:31.073Z|00162|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:31.074Z|00163|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:32.082Z|00164|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:32.082Z|00165|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:33.089Z|00166|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:33.089Z|00167|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:34.096Z|00168|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:34.097Z|00169|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+2026-12-28T15:01:34.097Z|00170|stp|INFO|s4: detected topology change.
+2026-12-28T15:01:34.098Z|00171|stp|INFO|s4: detected topology change.
+2026-12-28T15:01:35.113Z|00172|stp|DBG|Dropped 31 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:35.113Z|00173|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:36.127Z|00174|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:36.127Z|00175|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+2026-12-28T15:01:37.285Z|00176|stp|DBG|Dropped 28 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:37.285Z|00177|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:38.291Z|00178|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:38.291Z|00179|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:39.293Z|00180|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:39.293Z|00181|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:40.296Z|00182|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:40.296Z|00183|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:40.665Z|00184|bridge|INFO|bridge s1: deleted interface s1-eth5 on port 5
+2026-12-28T15:01:40.673Z|00185|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.689Z|00186|bridge|INFO|bridge s2: deleted interface s2-eth5 on port 5
+2026-12-28T15:01:40.696Z|00187|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.701Z|00188|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:01:40.717Z|00189|bridge|INFO|bridge s3: deleted interface s3-eth5 on port 5
+2026-12-28T15:01:40.724Z|00190|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.730Z|00191|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:01:40.739Z|00192|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:01:40.741Z|00193|ofproto|WARN|s4: cannot get STP status on nonexistent port 5
+2026-12-28T15:01:40.741Z|00194|ofproto|WARN|s4: cannot get RSTP status on nonexistent port 5
+2026-12-28T15:01:40.762Z|00195|bridge|INFO|bridge s4: deleted interface s4-eth5 on port 5
+2026-12-28T15:01:40.762Z|00196|bridge|INFO|bridge s5: deleted interface s5-eth5 on port 5
+2026-12-28T15:01:40.769Z|00197|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:01:40.777Z|00198|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.783Z|00199|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:01:40.790Z|00200|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:01:40.797Z|00201|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:01:40.798Z|00202|ofproto|WARN|s1: cannot get STP status on nonexistent port 2
+2026-12-28T15:01:40.798Z|00203|ofproto|WARN|s1: cannot get RSTP status on nonexistent port 2
+2026-12-28T15:01:40.798Z|00204|ofproto|WARN|s1: cannot get STP status on nonexistent port 1
+2026-12-28T15:01:40.812Z|00205|bridge|INFO|bridge s1: deleted interface s1-eth2 on port 2
+2026-12-28T15:01:40.812Z|00206|bridge|INFO|bridge s1: deleted interface s1-eth1 on port 1
+2026-12-28T15:01:40.815Z|00207|bridge|INFO|bridge s3: deleted interface s3-eth1 on port 1
+2026-12-28T15:01:40.815Z|00208|bridge|INFO|bridge s3: deleted interface s3-eth2 on port 2
+2026-12-28T15:01:40.815Z|00209|bridge|INFO|bridge s2: deleted interface s2-eth2 on port 2
+2026-12-28T15:01:40.815Z|00210|bridge|INFO|bridge s2: deleted interface s2-eth1 on port 1
+2026-12-28T15:01:40.825Z|00211|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:01:40.831Z|00212|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.837Z|00213|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:01:40.844Z|00214|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:01:40.852Z|00215|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:01:40.858Z|00216|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:01:40.865Z|00217|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:01:40.871Z|00218|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:01:40.877Z|00219|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:01:40.883Z|00220|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:01:40.889Z|00221|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:01:40.892Z|00222|stp|DBG|Dropped 29 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:40.892Z|00223|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu pending
+2026-12-28T15:01:40.919Z|00224|bridge|INFO|bridge s4: deleted interface s4-eth1 on port 1
+2026-12-28T15:01:40.919Z|00225|bridge|INFO|bridge s4: deleted interface s4-eth2 on port 2
+2026-12-28T15:01:40.919Z|00226|bridge|INFO|bridge s3: deleted interface s3-eth3 on port 3
+2026-12-28T15:01:40.919Z|00227|bridge|INFO|bridge s3: deleted interface s3-eth4 on port 4
+2026-12-28T15:01:40.919Z|00228|bridge|INFO|bridge s5: deleted interface s5-eth1 on port 1
+2026-12-28T15:01:40.919Z|00229|bridge|INFO|bridge s5: deleted interface s5-eth2 on port 2
+2026-12-28T15:01:40.919Z|00230|bridge|INFO|bridge s2: deleted interface s2-eth4 on port 4
+2026-12-28T15:01:40.919Z|00231|bridge|INFO|bridge s2: deleted interface s2-eth3 on port 3
+2026-12-28T15:01:40.925Z|00232|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:01:40.931Z|00233|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:01:40.936Z|00234|bridge|WARN|could not open network device s4-eth2 (No such device)
+2026-12-28T15:01:40.943Z|00235|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:01:40.949Z|00236|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:01:40.955Z|00237|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:01:40.962Z|00238|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:01:40.967Z|00239|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:01:40.972Z|00240|bridge|WARN|could not open network device s3-eth3 (No such device)
+2026-12-28T15:01:40.977Z|00241|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:01:40.983Z|00242|bridge|WARN|could not open network device s3-eth4 (No such device)
+2026-12-28T15:01:40.988Z|00243|bridge|WARN|could not open network device s5-eth2 (No such device)
+2026-12-28T15:01:40.994Z|00244|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:01:40.999Z|00245|bridge|WARN|could not open network device s5-eth1 (No such device)
+2026-12-28T15:01:41.006Z|00246|bridge|WARN|could not open network device s2-eth4 (No such device)
+2026-12-28T15:01:41.012Z|00247|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:01:41.018Z|00248|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:01:41.023Z|00249|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:01:41.029Z|00250|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:01:41.038Z|00251|bridge|INFO|bridge s4: deleted interface s4-eth3 on port 3
+2026-12-28T15:01:41.038Z|00252|bridge|INFO|bridge s4: deleted interface s4 on port 65534
+2026-12-28T15:01:41.047Z|00253|bridge|INFO|bridge s1: deleted interface s1 on port 65534
+2026-12-28T15:01:41.055Z|00254|bridge|INFO|bridge s3: deleted interface s3 on port 65534
+2026-12-28T15:01:41.064Z|00255|bridge|INFO|bridge s5: deleted interface s5-eth3 on port 3
+2026-12-28T15:01:41.064Z|00256|bridge|INFO|bridge s5: deleted interface s5 on port 65534
+2026-12-28T15:01:41.072Z|00257|bridge|INFO|bridge s2: deleted interface s2 on port 65534
+2026-12-28T15:01:43.418Z|00258|dpif_netlink|INFO|Datapath dispatch mode: per-cpu
+2026-12-28T15:01:43.418Z|00259|ofproto_dpif|INFO|system@ovs-system: Datapath supports recirculation
+2026-12-28T15:01:43.418Z|00260|ofproto_dpif|INFO|system@ovs-system: VLAN header stack length probed as 2
+2026-12-28T15:01:43.418Z|00261|ofproto_dpif|INFO|system@ovs-system: MPLS label stack length probed as 3
+2026-12-28T15:01:43.418Z|00262|ofproto_dpif|INFO|system@ovs-system: Datapath supports truncate action
+2026-12-28T15:01:43.418Z|00263|ofproto_dpif|INFO|system@ovs-system: Datapath supports unique flow ids
+2026-12-28T15:01:43.418Z|00264|ofproto_dpif|INFO|system@ovs-system: Datapath supports clone action
+2026-12-28T15:01:43.419Z|00265|ofproto_dpif|INFO|system@ovs-system: Max sample nesting level probed as 10
+2026-12-28T15:01:43.419Z|00266|ofproto_dpif|INFO|system@ovs-system: Datapath supports eventmask in conntrack action
+2026-12-28T15:01:43.419Z|00267|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_clear action
+2026-12-28T15:01:43.419Z|00268|ofproto_dpif|INFO|system@ovs-system: Max dp_hash algorithm probed to be 1
+2026-12-28T15:01:43.419Z|00269|ofproto_dpif|INFO|system@ovs-system: Datapath supports check_pkt_len action
+2026-12-28T15:01:43.419Z|00270|ofproto_dpif|INFO|system@ovs-system: Datapath supports timeout policy in conntrack action
+2026-12-28T15:01:43.419Z|00271|ofproto_dpif|INFO|system@ovs-system: Datapath supports explicit drop action
+2026-12-28T15:01:43.419Z|00272|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zero_snat
+2026-12-28T15:01:43.419Z|00273|ofproto_dpif|INFO|system@ovs-system: Datapath supports add_mpls action
+2026-12-28T15:01:43.419Z|00274|ofproto_dpif|INFO|system@ovs-system: Datapath supports psample action
+2026-12-28T15:01:43.419Z|00275|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state
+2026-12-28T15:01:43.419Z|00276|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zone
+2026-12-28T15:01:43.421Z|00277|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_mark
+2026-12-28T15:01:43.421Z|00278|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_label
+2026-12-28T15:01:43.421Z|00279|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state_nat
+2026-12-28T15:01:43.421Z|00280|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple
+2026-12-28T15:01:43.421Z|00281|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple6
+2026-12-28T15:01:43.421Z|00282|ofproto_dpif|INFO|system@ovs-system: Datapath does not support IPv6 ND Extensions
+2026-12-28T15:01:43.421Z|00283|ofproto_dpif_upcall|INFO|Overriding n-handler-threads to 5, setting n-revalidator-threads to 2
+2026-12-28T15:01:43.421Z|00284|ofproto_dpif_upcall|INFO|Starting 7 threads
+2026-12-28T15:01:43.423Z|00285|bridge|INFO|bridge s1: added interface s1-eth5 on port 5
+2026-12-28T15:01:43.424Z|00286|bridge|INFO|bridge s1: added interface s1-eth2 on port 2
+2026-12-28T15:01:43.424Z|00287|bridge|INFO|bridge s1: added interface s1-eth1 on port 1
+2026-12-28T15:01:43.431Z|00288|bridge|INFO|bridge s1: added interface s1 on port 65534
+2026-12-28T15:01:43.432Z|00289|bridge|INFO|bridge s1: using datapath ID 0000000000000001
+2026-12-28T15:01:43.432Z|00290|connmgr|INFO|s1: added service controller "punix:/var/run/openvswitch/s1.mgmt"
+2026-12-28T15:01:43.445Z|00291|stp|DBG|bridge: s1, port: s1-eth5, transmit config bpdu
+2026-12-28T15:01:43.445Z|00292|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:01:43.455Z|00293|bridge|INFO|bridge s2: added interface s2-eth4 on port 4
+2026-12-28T15:01:43.456Z|00294|bridge|INFO|bridge s2: added interface s2-eth3 on port 3
+2026-12-28T15:01:43.457Z|00295|bridge|INFO|bridge s2: added interface s2-eth2 on port 2
+2026-12-28T15:01:43.458Z|00296|bridge|INFO|bridge s2: added interface s2-eth5 on port 5
+2026-12-28T15:01:43.458Z|00297|bridge|INFO|bridge s2: added interface s2-eth1 on port 1
+2026-12-28T15:01:43.465Z|00298|bridge|INFO|bridge s2: added interface s2 on port 65534
+2026-12-28T15:01:43.465Z|00299|bridge|INFO|bridge s2: using datapath ID 0000000000000002
+2026-12-28T15:01:43.466Z|00300|connmgr|INFO|s2: added service controller "punix:/var/run/openvswitch/s2.mgmt"
+2026-12-28T15:01:43.483Z|00301|bridge|INFO|bridge s3: added interface s3-eth5 on port 5
+2026-12-28T15:01:43.484Z|00302|bridge|INFO|bridge s3: added interface s3-eth3 on port 3
+2026-12-28T15:01:43.484Z|00303|bridge|INFO|bridge s3: added interface s3-eth2 on port 2
+2026-12-28T15:01:43.485Z|00304|bridge|INFO|bridge s3: added interface s3-eth1 on port 1
+2026-12-28T15:01:43.486Z|00305|bridge|INFO|bridge s3: added interface s3-eth4 on port 4
+2026-12-28T15:01:43.494Z|00306|bridge|INFO|bridge s3: added interface s3 on port 65534
+2026-12-28T15:01:43.494Z|00307|bridge|INFO|bridge s3: using datapath ID 0000000000000003
+2026-12-28T15:01:43.495Z|00308|connmgr|INFO|s3: added service controller "punix:/var/run/openvswitch/s3.mgmt"
+2026-12-28T15:01:43.519Z|00309|bridge|INFO|bridge s4: added interface s4-eth3 on port 3
+2026-12-28T15:01:43.520Z|00310|bridge|INFO|bridge s4: added interface s4-eth5 on port 5
+2026-12-28T15:01:43.520Z|00311|bridge|INFO|bridge s4: added interface s4-eth1 on port 1
+2026-12-28T15:01:43.521Z|00312|bridge|INFO|bridge s4: added interface s4-eth2 on port 2
+2026-12-28T15:01:43.528Z|00313|bridge|INFO|bridge s4: added interface s4 on port 65534
+2026-12-28T15:01:43.528Z|00314|bridge|INFO|bridge s4: using datapath ID 0000000000000004
+2026-12-28T15:01:43.528Z|00315|connmgr|INFO|s4: added service controller "punix:/var/run/openvswitch/s4.mgmt"
+2026-12-28T15:01:43.548Z|00316|bridge|INFO|bridge s5: added interface s5-eth5 on port 5
+2026-12-28T15:01:43.549Z|00317|bridge|INFO|bridge s5: added interface s5-eth1 on port 1
+2026-12-28T15:01:43.550Z|00318|bridge|INFO|bridge s5: added interface s5-eth2 on port 2
+2026-12-28T15:01:43.550Z|00319|bridge|INFO|bridge s5: added interface s5-eth3 on port 3
+2026-12-28T15:01:43.556Z|00320|bridge|INFO|bridge s5: added interface s5 on port 65534
+2026-12-28T15:01:43.557Z|00321|bridge|INFO|bridge s5: using datapath ID 0000000000000005
+2026-12-28T15:01:43.557Z|00322|connmgr|INFO|s5: added service controller "punix:/var/run/openvswitch/s5.mgmt"
+2026-12-28T15:01:44.453Z|00323|stp|DBG|Dropped 48 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:44.454Z|00324|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:01:45.572Z|00325|stp|DBG|Dropped 40 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:45.572Z|00326|stp|DBG|bridge: s4, port: s4-eth5, transmit config bpdu
+2026-12-28T15:01:46.580Z|00327|stp|DBG|Dropped 43 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:46.580Z|00328|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:01:47.587Z|00329|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:47.587Z|00330|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:48.590Z|00331|stp|DBG|Dropped 11 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:48.590Z|00332|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:49.592Z|00333|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:49.592Z|00334|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:50.594Z|00335|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:50.595Z|00336|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:51.597Z|00337|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:51.597Z|00338|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:52.599Z|00339|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:52.599Z|00340|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:53.601Z|00341|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:53.601Z|00342|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:54.603Z|00343|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:54.603Z|00344|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:55.605Z|00345|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:55.605Z|00346|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:56.606Z|00347|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:56.606Z|00348|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:57.607Z|00349|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:57.608Z|00350|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:58.609Z|00351|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:58.610Z|00352|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:01:59.622Z|00353|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:01:59.622Z|00354|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:00.635Z|00355|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:00.635Z|00356|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:01.641Z|00357|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:01.641Z|00358|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:02.648Z|00359|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:02.649Z|00360|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:03.650Z|00361|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:03.651Z|00362|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:04.653Z|00363|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:04.653Z|00364|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:05.655Z|00365|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:05.655Z|00366|stp|DBG|bridge: s4, port: s4-eth2, message age timer expired
+2026-12-28T15:02:05.655Z|00367|stp|INFO|Dropped 34 log messages in last 31 seconds (most recently, 18 seconds ago) due to excessive rate
+2026-12-28T15:02:05.655Z|00368|stp|INFO|s4: detected topology change.
+2026-12-28T15:02:06.162Z|00369|stp|DBG|Dropped 26 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:06.162Z|00370|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:02:07.167Z|00371|stp|DBG|Dropped 46 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:07.167Z|00372|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:08.174Z|00373|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:08.174Z|00374|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:09.176Z|00375|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:09.176Z|00376|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:10.178Z|00377|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:10.178Z|00378|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:11.184Z|00379|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:11.185Z|00380|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:12.165Z|00381|stp|DBG|Dropped 5 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:12.165Z|00382|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:13.178Z|00383|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:13.178Z|00384|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:14.288Z|00385|stp|DBG|Dropped 32 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:14.288Z|00386|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:15.288Z|00387|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:15.288Z|00388|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:16.296Z|00389|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:16.296Z|00390|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:02:17.176Z|00391|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:17.176Z|00392|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:18.187Z|00393|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:18.187Z|00394|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:19.190Z|00395|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:19.190Z|00396|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:20.191Z|00397|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:20.191Z|00398|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:21.200Z|00399|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:21.200Z|00400|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:22.201Z|00401|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:22.201Z|00402|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:23.203Z|00403|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:23.203Z|00404|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:24.205Z|00405|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:24.205Z|00406|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:25.207Z|00407|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:25.207Z|00408|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:26.209Z|00409|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:26.209Z|00410|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:27.210Z|00411|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:27.210Z|00412|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:28.212Z|00413|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:28.212Z|00414|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:29.215Z|00415|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:29.215Z|00416|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:30.216Z|00417|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:30.216Z|00418|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:31.219Z|00419|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:31.219Z|00420|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:32.221Z|00421|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:32.221Z|00422|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:33.223Z|00423|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:33.223Z|00424|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:34.224Z|00425|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:34.225Z|00426|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:35.227Z|00427|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:35.227Z|00428|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:36.234Z|00429|stp|DBG|Dropped 28 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:36.234Z|00430|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:37.237Z|00431|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:37.237Z|00432|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:38.239Z|00433|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:38.239Z|00434|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:39.241Z|00435|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:39.241Z|00436|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:02:39.973Z|00437|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:39.973Z|00438|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:40.986Z|00439|stp|DBG|Dropped 39 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:40.986Z|00440|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:41.993Z|00441|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:41.993Z|00442|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:43.002Z|00443|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:43.002Z|00444|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:44.015Z|00445|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:44.015Z|00446|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:45.027Z|00447|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:45.027Z|00448|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:46.028Z|00449|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:46.028Z|00450|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:47.035Z|00451|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:47.035Z|00452|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:48.048Z|00453|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:48.048Z|00454|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:49.058Z|00455|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:49.058Z|00456|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:50.061Z|00457|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:50.061Z|00458|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:51.063Z|00459|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:51.063Z|00460|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:52.064Z|00461|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:52.064Z|00462|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:53.065Z|00463|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:53.066Z|00464|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:54.067Z|00465|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:54.067Z|00466|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:55.075Z|00467|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:55.075Z|00468|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:56.088Z|00469|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:56.088Z|00470|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:57.091Z|00471|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:57.091Z|00472|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:58.093Z|00473|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:58.093Z|00474|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:02:59.095Z|00475|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:02:59.095Z|00476|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:00.097Z|00477|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:00.097Z|00478|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:01.099Z|00479|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:01.099Z|00480|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:02.101Z|00481|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:02.101Z|00482|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:03.101Z|00483|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:03.101Z|00484|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:04.103Z|00485|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:04.103Z|00486|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:05.106Z|00487|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:05.106Z|00488|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:06.108Z|00489|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:06.108Z|00490|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:07.109Z|00491|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:07.110Z|00492|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:08.112Z|00493|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:08.112Z|00494|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:09.113Z|00495|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:09.114Z|00496|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:09.615Z|00497|stp|INFO|Dropped 42 log messages in last 64 seconds (most recently, 29 seconds ago) due to excessive rate
+2026-12-28T15:03:09.615Z|00498|stp|INFO|s3: detected topology change.
+2026-12-28T15:03:10.120Z|00499|stp|DBG|Dropped 27 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:10.120Z|00500|stp|DBG|bridge: s4, root port: s4-eth2, transmit tcn
+2026-12-28T15:03:11.128Z|00501|stp|DBG|Dropped 27 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:11.128Z|00502|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:12.130Z|00503|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:12.130Z|00504|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:13.131Z|00505|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:13.131Z|00506|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:14.134Z|00507|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:14.134Z|00508|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:03:15.003Z|00509|bridge|INFO|bridge s1: deleted interface s1-eth5 on port 5
+2026-12-28T15:03:15.009Z|00510|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.023Z|00511|bridge|INFO|bridge s2: deleted interface s2-eth5 on port 5
+2026-12-28T15:03:15.031Z|00512|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.036Z|00513|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:03:15.072Z|00514|bridge|INFO|bridge s4: deleted interface s4-eth5 on port 5
+2026-12-28T15:03:15.072Z|00515|bridge|INFO|bridge s3: deleted interface s3-eth5 on port 5
+2026-12-28T15:03:15.077Z|00516|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:03:15.082Z|00517|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.088Z|00518|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:03:15.093Z|00519|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:03:15.095Z|00520|ofproto|WARN|Dropped 9 log messages in last 95 seconds (most recently, 94 seconds ago) due to excessive rate
+2026-12-28T15:03:15.095Z|00521|ofproto|WARN|s5: cannot get STP status on nonexistent port 5
+2026-12-28T15:03:15.115Z|00522|bridge|INFO|bridge s1: deleted interface s1-eth1 on port 1
+2026-12-28T15:03:15.116Z|00523|bridge|INFO|bridge s5: deleted interface s5-eth5 on port 5
+2026-12-28T15:03:15.116Z|00524|bridge|INFO|bridge s2: deleted interface s2-eth1 on port 1
+2026-12-28T15:03:15.122Z|00525|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:03:15.128Z|00526|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.136Z|00527|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:03:15.142Z|00528|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:03:15.148Z|00529|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:03:15.153Z|00530|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:03:15.158Z|00531|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:03:15.159Z|00532|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:15.159Z|00533|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:03:15.182Z|00534|bridge|INFO|bridge s4: deleted interface s4-eth1 on port 1
+2026-12-28T15:03:15.182Z|00535|bridge|INFO|bridge s1: deleted interface s1-eth2 on port 2
+2026-12-28T15:03:15.182Z|00536|bridge|INFO|bridge s3: deleted interface s3-eth1 on port 1
+2026-12-28T15:03:15.182Z|00537|bridge|INFO|bridge s3: deleted interface s3-eth2 on port 2
+2026-12-28T15:03:15.182Z|00538|bridge|INFO|bridge s2: deleted interface s2-eth2 on port 2
+2026-12-28T15:03:15.182Z|00539|bridge|INFO|bridge s2: deleted interface s2-eth3 on port 3
+2026-12-28T15:03:15.187Z|00540|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:03:15.195Z|00541|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:03:15.201Z|00542|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.207Z|00543|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:03:15.213Z|00544|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:03:15.218Z|00545|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:03:15.226Z|00546|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:03:15.233Z|00547|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:03:15.240Z|00548|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:03:15.246Z|00549|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:03:15.251Z|00550|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:03:15.259Z|00551|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:03:15.264Z|00552|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:03:15.280Z|00553|bridge|INFO|bridge s4: deleted interface s4-eth3 on port 3
+2026-12-28T15:03:15.280Z|00554|bridge|INFO|bridge s4: deleted interface s4-eth2 on port 2
+2026-12-28T15:03:15.280Z|00555|bridge|INFO|bridge s3: deleted interface s3-eth3 on port 3
+2026-12-28T15:03:15.280Z|00556|bridge|INFO|bridge s3: deleted interface s3-eth4 on port 4
+2026-12-28T15:03:15.280Z|00557|bridge|INFO|bridge s5: deleted interface s5-eth2 on port 2
+2026-12-28T15:03:15.280Z|00558|bridge|INFO|bridge s5: deleted interface s5-eth1 on port 1
+2026-12-28T15:03:15.280Z|00559|bridge|INFO|bridge s5: deleted interface s5-eth3 on port 3
+2026-12-28T15:03:15.280Z|00560|bridge|INFO|bridge s2: deleted interface s2-eth4 on port 4
+2026-12-28T15:03:15.285Z|00561|bridge|WARN|could not open network device s4-eth3 (No such device)
+2026-12-28T15:03:15.291Z|00562|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:03:15.296Z|00563|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:03:15.301Z|00564|bridge|WARN|could not open network device s4-eth2 (No such device)
+2026-12-28T15:03:15.305Z|00565|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:03:15.310Z|00566|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:03:15.315Z|00567|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:03:15.320Z|00568|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:03:15.325Z|00569|bridge|WARN|could not open network device s3-eth3 (No such device)
+2026-12-28T15:03:15.330Z|00570|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:03:15.335Z|00571|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:03:15.341Z|00572|bridge|WARN|could not open network device s3-eth4 (No such device)
+2026-12-28T15:03:15.346Z|00573|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:03:15.351Z|00574|bridge|WARN|could not open network device s5-eth1 (No such device)
+2026-12-28T15:03:15.356Z|00575|bridge|WARN|could not open network device s5-eth2 (No such device)
+2026-12-28T15:03:15.360Z|00576|bridge|WARN|could not open network device s5-eth3 (No such device)
+2026-12-28T15:03:15.365Z|00577|bridge|WARN|could not open network device s2-eth4 (No such device)
+2026-12-28T15:03:15.370Z|00578|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:03:15.375Z|00579|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:03:15.380Z|00580|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:03:15.385Z|00581|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:03:15.391Z|00582|bridge|INFO|bridge s4: deleted interface s4 on port 65534
+2026-12-28T15:03:15.400Z|00583|bridge|INFO|bridge s1: deleted interface s1 on port 65534
+2026-12-28T15:03:15.408Z|00584|bridge|INFO|bridge s3: deleted interface s3 on port 65534
+2026-12-28T15:03:15.415Z|00585|bridge|INFO|bridge s5: deleted interface s5 on port 65534
+2026-12-28T15:03:15.421Z|00586|bridge|INFO|bridge s2: deleted interface s2 on port 65534
+2026-12-28T15:03:17.315Z|00587|dpif_netlink|INFO|Datapath dispatch mode: per-cpu
+2026-12-28T15:03:17.315Z|00588|ofproto_dpif|INFO|system@ovs-system: Datapath supports recirculation
+2026-12-28T15:03:17.316Z|00589|ofproto_dpif|INFO|system@ovs-system: VLAN header stack length probed as 2
+2026-12-28T15:03:17.316Z|00590|ofproto_dpif|INFO|system@ovs-system: MPLS label stack length probed as 3
+2026-12-28T15:03:17.316Z|00591|ofproto_dpif|INFO|system@ovs-system: Datapath supports truncate action
+2026-12-28T15:03:17.316Z|00592|ofproto_dpif|INFO|system@ovs-system: Datapath supports unique flow ids
+2026-12-28T15:03:17.316Z|00593|ofproto_dpif|INFO|system@ovs-system: Datapath supports clone action
+2026-12-28T15:03:17.317Z|00594|ofproto_dpif|INFO|system@ovs-system: Max sample nesting level probed as 10
+2026-12-28T15:03:17.317Z|00595|ofproto_dpif|INFO|system@ovs-system: Datapath supports eventmask in conntrack action
+2026-12-28T15:03:17.317Z|00596|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_clear action
+2026-12-28T15:03:17.317Z|00597|ofproto_dpif|INFO|system@ovs-system: Max dp_hash algorithm probed to be 1
+2026-12-28T15:03:17.317Z|00598|ofproto_dpif|INFO|system@ovs-system: Datapath supports check_pkt_len action
+2026-12-28T15:03:17.317Z|00599|ofproto_dpif|INFO|system@ovs-system: Datapath supports timeout policy in conntrack action
+2026-12-28T15:03:17.317Z|00600|ofproto_dpif|INFO|system@ovs-system: Datapath supports explicit drop action
+2026-12-28T15:03:17.317Z|00601|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zero_snat
+2026-12-28T15:03:17.317Z|00602|ofproto_dpif|INFO|system@ovs-system: Datapath supports add_mpls action
+2026-12-28T15:03:17.317Z|00603|ofproto_dpif|INFO|system@ovs-system: Datapath supports psample action
+2026-12-28T15:03:17.318Z|00604|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state
+2026-12-28T15:03:17.318Z|00605|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zone
+2026-12-28T15:03:17.318Z|00606|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_mark
+2026-12-28T15:03:17.318Z|00607|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_label
+2026-12-28T15:03:17.318Z|00608|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state_nat
+2026-12-28T15:03:17.318Z|00609|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple
+2026-12-28T15:03:17.318Z|00610|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple6
+2026-12-28T15:03:17.318Z|00611|ofproto_dpif|INFO|system@ovs-system: Datapath does not support IPv6 ND Extensions
+2026-12-28T15:03:17.318Z|00612|ofproto_dpif_upcall|INFO|Overriding n-handler-threads to 5, setting n-revalidator-threads to 2
+2026-12-28T15:03:17.318Z|00613|ofproto_dpif_upcall|INFO|Starting 7 threads
+2026-12-28T15:03:17.320Z|00614|bridge|INFO|bridge s1: added interface s1-eth5 on port 5
+2026-12-28T15:03:17.321Z|00615|bridge|INFO|bridge s1: added interface s1-eth2 on port 2
+2026-12-28T15:03:17.322Z|00616|bridge|INFO|bridge s1: added interface s1-eth1 on port 1
+2026-12-28T15:03:17.329Z|00617|bridge|INFO|bridge s1: added interface s1 on port 65534
+2026-12-28T15:03:17.329Z|00618|bridge|INFO|bridge s1: using datapath ID 0000000000000001
+2026-12-28T15:03:17.329Z|00619|connmgr|INFO|s1: added service controller "punix:/var/run/openvswitch/s1.mgmt"
+2026-12-28T15:03:17.342Z|00620|stp|DBG|Dropped 4 log messages in last 2 seconds (most recently, 2 seconds ago) due to excessive rate
+2026-12-28T15:03:17.343Z|00621|stp|DBG|bridge: s1, port: s1-eth5, transmit config bpdu
+2026-12-28T15:03:17.343Z|00622|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:03:17.344Z|00623|bridge|INFO|bridge s2: added interface s2-eth4 on port 4
+2026-12-28T15:03:17.344Z|00624|bridge|INFO|bridge s2: added interface s2-eth5 on port 5
+2026-12-28T15:03:17.345Z|00625|bridge|INFO|bridge s2: added interface s2-eth3 on port 3
+2026-12-28T15:03:17.346Z|00626|bridge|INFO|bridge s2: added interface s2-eth2 on port 2
+2026-12-28T15:03:17.346Z|00627|bridge|INFO|bridge s2: added interface s2-eth1 on port 1
+2026-12-28T15:03:17.354Z|00628|bridge|INFO|bridge s2: added interface s2 on port 65534
+2026-12-28T15:03:17.354Z|00629|bridge|INFO|bridge s2: using datapath ID 0000000000000002
+2026-12-28T15:03:17.354Z|00630|connmgr|INFO|s2: added service controller "punix:/var/run/openvswitch/s2.mgmt"
+2026-12-28T15:03:17.374Z|00631|bridge|INFO|bridge s3: added interface s3-eth5 on port 5
+2026-12-28T15:03:17.375Z|00632|bridge|INFO|bridge s3: added interface s3-eth1 on port 1
+2026-12-28T15:03:17.376Z|00633|bridge|INFO|bridge s3: added interface s3-eth2 on port 2
+2026-12-28T15:03:17.377Z|00634|bridge|INFO|bridge s3: added interface s3-eth3 on port 3
+2026-12-28T15:03:17.378Z|00635|bridge|INFO|bridge s3: added interface s3-eth4 on port 4
+2026-12-28T15:03:17.385Z|00636|bridge|INFO|bridge s3: added interface s3 on port 65534
+2026-12-28T15:03:17.385Z|00637|bridge|INFO|bridge s3: using datapath ID 0000000000000003
+2026-12-28T15:03:17.385Z|00638|connmgr|INFO|s3: added service controller "punix:/var/run/openvswitch/s3.mgmt"
+2026-12-28T15:03:17.403Z|00639|bridge|INFO|bridge s4: added interface s4-eth3 on port 3
+2026-12-28T15:03:17.403Z|00640|bridge|INFO|bridge s4: added interface s4-eth5 on port 5
+2026-12-28T15:03:17.404Z|00641|bridge|INFO|bridge s4: added interface s4-eth1 on port 1
+2026-12-28T15:03:17.405Z|00642|bridge|INFO|bridge s4: added interface s4-eth2 on port 2
+2026-12-28T15:03:17.411Z|00643|bridge|INFO|bridge s4: added interface s4 on port 65534
+2026-12-28T15:03:17.412Z|00644|bridge|INFO|bridge s4: using datapath ID 0000000000000004
+2026-12-28T15:03:17.412Z|00645|connmgr|INFO|s4: added service controller "punix:/var/run/openvswitch/s4.mgmt"
+2026-12-28T15:03:17.430Z|00646|bridge|INFO|bridge s5: added interface s5-eth2 on port 2
+2026-12-28T15:03:17.431Z|00647|bridge|INFO|bridge s5: added interface s5-eth5 on port 5
+2026-12-28T15:03:17.432Z|00648|bridge|INFO|bridge s5: added interface s5-eth1 on port 1
+2026-12-28T15:03:17.432Z|00649|bridge|INFO|bridge s5: added interface s5-eth3 on port 3
+2026-12-28T15:03:17.439Z|00650|bridge|INFO|bridge s5: added interface s5 on port 65534
+2026-12-28T15:03:17.439Z|00651|bridge|INFO|bridge s5: using datapath ID 0000000000000005
+2026-12-28T15:03:17.440Z|00652|connmgr|INFO|s5: added service controller "punix:/var/run/openvswitch/s5.mgmt"
+2026-12-28T15:03:18.341Z|00653|stp|DBG|Dropped 31 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:18.341Z|00654|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:03:19.453Z|00655|stp|DBG|Dropped 35 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:19.453Z|00656|stp|DBG|bridge: s4, port: s4-eth5, transmit config bpdu
+2026-12-28T15:03:20.461Z|00657|stp|DBG|Dropped 31 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:20.461Z|00658|stp|DBG|bridge: s4, port: s4-eth1, transmit config bpdu
+2026-12-28T15:03:21.469Z|00659|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:21.469Z|00660|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:22.470Z|00661|stp|DBG|Dropped 13 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:22.470Z|00662|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:23.473Z|00663|stp|DBG|Dropped 9 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:23.473Z|00664|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:24.475Z|00665|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:24.475Z|00666|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:25.477Z|00667|stp|DBG|Dropped 6 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:25.477Z|00668|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:26.477Z|00669|stp|DBG|Dropped 6 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:26.477Z|00670|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:27.479Z|00671|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:27.479Z|00672|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:28.480Z|00673|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:28.480Z|00674|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:29.483Z|00675|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:29.483Z|00676|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:30.485Z|00677|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:30.485Z|00678|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:31.487Z|00679|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:31.487Z|00680|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:32.489Z|00681|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:32.489Z|00682|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:33.495Z|00683|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:33.495Z|00684|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:34.508Z|00685|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:34.508Z|00686|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:35.514Z|00687|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:35.514Z|00688|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:36.516Z|00689|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:36.516Z|00690|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:37.518Z|00691|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:37.518Z|00692|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:03:38.519Z|00693|stp|DBG|Dropped 7 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:38.520Z|00694|stp|DBG|bridge: s4, port: s4-eth2, message age timer expired
+2026-12-28T15:03:39.527Z|00695|stp|DBG|Dropped 9 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:39.527Z|00696|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:03:40.033Z|00697|stp|DBG|Dropped 38 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:40.033Z|00698|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:03:41.047Z|00699|stp|DBG|Dropped 37 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:41.048Z|00700|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:42.054Z|00701|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:42.054Z|00702|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:43.056Z|00703|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:43.057Z|00704|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:44.058Z|00705|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:44.058Z|00706|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:45.071Z|00707|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:45.071Z|00708|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:46.082Z|00709|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:46.082Z|00710|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:47.095Z|00711|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:47.095Z|00712|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:48.109Z|00713|stp|DBG|Dropped 33 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:48.109Z|00714|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:49.123Z|00715|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:49.123Z|00716|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:50.136Z|00717|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:50.136Z|00718|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:51.151Z|00719|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:51.151Z|00720|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:52.151Z|00721|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:52.151Z|00722|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:53.156Z|00723|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:53.156Z|00724|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:54.163Z|00725|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:54.163Z|00726|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:55.171Z|00727|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:55.171Z|00728|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:56.172Z|00729|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:56.172Z|00730|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:57.173Z|00731|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:57.173Z|00732|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:58.175Z|00733|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:58.175Z|00734|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:03:59.177Z|00735|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:03:59.177Z|00736|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:00.178Z|00737|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:00.179Z|00738|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:01.180Z|00739|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:01.180Z|00740|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:02.181Z|00741|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:02.181Z|00742|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:03.182Z|00743|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:03.182Z|00744|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:04.183Z|00745|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:04.183Z|00746|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:05.185Z|00747|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:05.185Z|00748|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:06.187Z|00749|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:06.187Z|00750|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:07.189Z|00751|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:07.189Z|00752|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:08.191Z|00753|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:08.191Z|00754|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:08.192Z|00755|stp|INFO|Dropped 33 log messages in last 59 seconds (most recently, 21 seconds ago) due to excessive rate
+2026-12-28T15:04:08.192Z|00756|stp|INFO|s3: detected topology change.
+2026-12-28T15:04:09.200Z|00757|stp|DBG|Dropped 27 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:09.200Z|00758|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:10.207Z|00759|stp|DBG|Dropped 29 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:10.207Z|00760|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:11.209Z|00761|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:11.209Z|00762|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:12.211Z|00763|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:12.211Z|00764|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:13.213Z|00765|stp|DBG|Dropped 25 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:13.213Z|00766|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:04:14.176Z|00767|stp|DBG|Dropped 13 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:14.176Z|00768|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:15.183Z|00769|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:15.184Z|00770|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:16.197Z|00771|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:16.197Z|00772|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:17.204Z|00773|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:17.204Z|00774|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:18.212Z|00775|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:18.212Z|00776|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:19.224Z|00777|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:19.225Z|00778|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:20.227Z|00779|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:20.227Z|00780|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:21.228Z|00781|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:21.228Z|00782|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:22.697Z|00783|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:22.697Z|00784|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:23.204Z|00785|stp|DBG|Dropped 9 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:23.204Z|00786|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:24.206Z|00787|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:24.206Z|00788|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:25.208Z|00789|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:25.208Z|00790|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:26.212Z|00791|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:26.212Z|00792|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:27.213Z|00793|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:27.213Z|00794|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:28.216Z|00795|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:28.216Z|00796|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:29.219Z|00797|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:29.219Z|00798|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:30.227Z|00799|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:30.227Z|00800|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:31.229Z|00801|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:31.229Z|00802|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:04:32.208Z|00803|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:32.208Z|00804|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:04:33.222Z|00805|stp|DBG|Dropped 23 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:33.222Z|00806|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:34.233Z|00807|stp|DBG|Dropped 31 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:34.233Z|00808|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:35.234Z|00809|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:35.235Z|00810|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:36.236Z|00811|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:36.236Z|00812|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:37.238Z|00813|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:37.238Z|00814|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:38.240Z|00815|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:38.241Z|00816|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:39.242Z|00817|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:39.242Z|00818|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:40.244Z|00819|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:40.244Z|00820|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:41.246Z|00821|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:41.246Z|00822|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:42.248Z|00823|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:42.248Z|00824|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:43.250Z|00825|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:43.250Z|00826|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:44.252Z|00827|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:44.252Z|00828|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:45.254Z|00829|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:45.254Z|00830|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:46.257Z|00831|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:46.258Z|00832|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:47.264Z|00833|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:47.264Z|00834|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:48.267Z|00835|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:48.267Z|00836|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:49.272Z|00837|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:49.272Z|00838|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:50.274Z|00839|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:50.274Z|00840|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:51.277Z|00841|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:51.277Z|00842|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:52.279Z|00843|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:52.279Z|00844|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:53.281Z|00845|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:53.281Z|00846|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:54.283Z|00847|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:54.283Z|00848|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:55.285Z|00849|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:55.285Z|00850|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:56.286Z|00851|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:56.286Z|00852|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:57.288Z|00853|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:57.288Z|00854|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:58.290Z|00855|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:58.290Z|00856|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:04:59.292Z|00857|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:04:59.292Z|00858|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:00.293Z|00859|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:00.294Z|00860|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:01.296Z|00861|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:01.296Z|00862|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:02.304Z|00863|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:02.304Z|00864|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:03.306Z|00865|stp|DBG|Dropped 20 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:03.306Z|00866|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:04.307Z|00867|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:04.307Z|00868|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:05.309Z|00869|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:05.310Z|00870|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:06.311Z|00871|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:06.311Z|00872|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:05:06.529Z|00873|bridge|INFO|bridge s1: deleted interface s1-eth5 on port 5
+2026-12-28T15:05:06.540Z|00874|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:06.583Z|00875|bridge|INFO|bridge s2: deleted interface s2-eth5 on port 5
+2026-12-28T15:05:06.594Z|00876|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:06.609Z|00877|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:05:06.614Z|00878|ofproto|WARN|Dropped 9 log messages in last 111 seconds (most recently, 111 seconds ago) due to excessive rate
+2026-12-28T15:05:06.614Z|00879|ofproto|WARN|s3: cannot get STP status on nonexistent port 5
+2026-12-28T15:05:06.614Z|00880|ofproto|WARN|s3: cannot get RSTP status on nonexistent port 5
+2026-12-28T15:05:06.662Z|00881|bridge|INFO|bridge s4: deleted interface s4-eth5 on port 5
+2026-12-28T15:05:06.662Z|00882|bridge|INFO|bridge s3: deleted interface s3-eth5 on port 5
+2026-12-28T15:05:06.675Z|00883|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:05:06.687Z|00884|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:06.699Z|00885|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:05:06.709Z|00886|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:05:06.750Z|00887|bridge|INFO|bridge s1: deleted interface s1-eth2 on port 2
+2026-12-28T15:05:06.750Z|00888|bridge|INFO|bridge s1: deleted interface s1-eth1 on port 1
+2026-12-28T15:05:06.750Z|00889|bridge|INFO|bridge s3: deleted interface s3-eth1 on port 1
+2026-12-28T15:05:06.750Z|00890|stp|INFO|Dropped 21 log messages in last 58 seconds (most recently, 5 seconds ago) due to excessive rate
+2026-12-28T15:05:06.750Z|00891|stp|INFO|s3: detected topology change.
+2026-12-28T15:05:06.750Z|00892|bridge|INFO|bridge s5: deleted interface s5-eth5 on port 5
+2026-12-28T15:05:06.751Z|00893|bridge|INFO|bridge s2: deleted interface s2-eth1 on port 1
+2026-12-28T15:05:06.762Z|00894|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:05:06.774Z|00895|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:06.784Z|00896|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:05:06.794Z|00897|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:05:06.804Z|00898|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:05:06.814Z|00899|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:05:06.823Z|00900|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:05:06.835Z|00901|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:05:06.848Z|00902|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:05:06.863Z|00903|bridge|INFO|bridge s4: deleted interface s4-eth1 on port 1
+2026-12-28T15:05:06.863Z|00904|bridge|INFO|bridge s3: deleted interface s3-eth2 on port 2
+2026-12-28T15:05:06.863Z|00905|bridge|INFO|bridge s2: deleted interface s2-eth2 on port 2
+2026-12-28T15:05:06.863Z|00906|bridge|INFO|bridge s2: deleted interface s2-eth3 on port 3
+2026-12-28T15:05:06.876Z|00907|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:05:06.888Z|00908|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:05:06.899Z|00909|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:06.910Z|00910|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:05:06.919Z|00911|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:05:06.929Z|00912|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:05:06.940Z|00913|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:05:06.951Z|00914|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:05:06.962Z|00915|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:05:06.972Z|00916|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:05:06.982Z|00917|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:05:06.994Z|00918|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:05:07.009Z|00919|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:05:07.023Z|00920|bridge|INFO|bridge s4: deleted interface s4-eth3 on port 3
+2026-12-28T15:05:07.023Z|00921|bridge|INFO|bridge s4: deleted interface s4-eth2 on port 2
+2026-12-28T15:05:07.023Z|00922|bridge|INFO|bridge s3: deleted interface s3-eth3 on port 3
+2026-12-28T15:05:07.023Z|00923|bridge|INFO|bridge s3: deleted interface s3-eth4 on port 4
+2026-12-28T15:05:07.023Z|00924|bridge|INFO|bridge s5: deleted interface s5-eth1 on port 1
+2026-12-28T15:05:07.023Z|00925|bridge|INFO|bridge s5: deleted interface s5-eth2 on port 2
+2026-12-28T15:05:07.023Z|00926|bridge|INFO|bridge s5: deleted interface s5-eth3 on port 3
+2026-12-28T15:05:07.023Z|00927|bridge|INFO|bridge s2: deleted interface s2-eth4 on port 4
+2026-12-28T15:05:07.035Z|00928|bridge|WARN|could not open network device s4-eth3 (No such device)
+2026-12-28T15:05:07.045Z|00929|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:05:07.055Z|00930|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:05:07.065Z|00931|bridge|WARN|could not open network device s4-eth2 (No such device)
+2026-12-28T15:05:07.076Z|00932|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:05:07.086Z|00933|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:05:07.096Z|00934|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:05:07.107Z|00935|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:05:07.117Z|00936|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:05:07.127Z|00937|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:05:07.137Z|00938|bridge|WARN|could not open network device s3-eth3 (No such device)
+2026-12-28T15:05:07.147Z|00939|bridge|WARN|could not open network device s3-eth4 (No such device)
+2026-12-28T15:05:07.157Z|00940|bridge|WARN|could not open network device s5-eth2 (No such device)
+2026-12-28T15:05:07.167Z|00941|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:05:07.178Z|00942|bridge|WARN|could not open network device s5-eth1 (No such device)
+2026-12-28T15:05:07.188Z|00943|bridge|WARN|could not open network device s5-eth3 (No such device)
+2026-12-28T15:05:07.199Z|00944|bridge|WARN|could not open network device s2-eth4 (No such device)
+2026-12-28T15:05:07.209Z|00945|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:05:07.219Z|00946|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:05:07.230Z|00947|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:05:07.240Z|00948|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:05:07.252Z|00949|bridge|INFO|bridge s4: deleted interface s4 on port 65534
+2026-12-28T15:05:07.263Z|00950|bridge|INFO|bridge s1: deleted interface s1 on port 65534
+2026-12-28T15:05:07.275Z|00951|bridge|INFO|bridge s3: deleted interface s3 on port 65534
+2026-12-28T15:05:07.288Z|00952|bridge|INFO|bridge s5: deleted interface s5 on port 65534
+2026-12-28T15:05:07.300Z|00953|bridge|INFO|bridge s2: deleted interface s2 on port 65534
+2026-12-28T15:05:11.247Z|00954|dpif_netlink|INFO|Datapath dispatch mode: per-cpu
+2026-12-28T15:05:11.248Z|00955|ofproto_dpif|INFO|system@ovs-system: Datapath supports recirculation
+2026-12-28T15:05:11.248Z|00956|ofproto_dpif|INFO|system@ovs-system: VLAN header stack length probed as 2
+2026-12-28T15:05:11.248Z|00957|ofproto_dpif|INFO|system@ovs-system: MPLS label stack length probed as 3
+2026-12-28T15:05:11.248Z|00958|ofproto_dpif|INFO|system@ovs-system: Datapath supports truncate action
+2026-12-28T15:05:11.249Z|00959|ofproto_dpif|INFO|system@ovs-system: Datapath supports unique flow ids
+2026-12-28T15:05:11.249Z|00960|ofproto_dpif|INFO|system@ovs-system: Datapath supports clone action
+2026-12-28T15:05:11.249Z|00961|ofproto_dpif|INFO|system@ovs-system: Max sample nesting level probed as 10
+2026-12-28T15:05:11.251Z|00962|ofproto_dpif|INFO|system@ovs-system: Datapath supports eventmask in conntrack action
+2026-12-28T15:05:11.251Z|00963|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_clear action
+2026-12-28T15:05:11.252Z|00964|ofproto_dpif|INFO|system@ovs-system: Max dp_hash algorithm probed to be 1
+2026-12-28T15:05:11.252Z|00965|ofproto_dpif|INFO|system@ovs-system: Datapath supports check_pkt_len action
+2026-12-28T15:05:11.252Z|00966|ofproto_dpif|INFO|system@ovs-system: Datapath supports timeout policy in conntrack action
+2026-12-28T15:05:11.252Z|00967|ofproto_dpif|INFO|system@ovs-system: Datapath supports explicit drop action
+2026-12-28T15:05:11.252Z|00968|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zero_snat
+2026-12-28T15:05:11.252Z|00969|ofproto_dpif|INFO|system@ovs-system: Datapath supports add_mpls action
+2026-12-28T15:05:11.252Z|00970|ofproto_dpif|INFO|system@ovs-system: Datapath supports psample action
+2026-12-28T15:05:11.253Z|00971|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state
+2026-12-28T15:05:11.254Z|00972|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_zone
+2026-12-28T15:05:11.254Z|00973|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_mark
+2026-12-28T15:05:11.255Z|00974|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_label
+2026-12-28T15:05:11.255Z|00975|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_state_nat
+2026-12-28T15:05:11.255Z|00976|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple
+2026-12-28T15:05:11.255Z|00977|ofproto_dpif|INFO|system@ovs-system: Datapath supports ct_orig_tuple6
+2026-12-28T15:05:11.255Z|00978|ofproto_dpif|INFO|system@ovs-system: Datapath does not support IPv6 ND Extensions
+2026-12-28T15:05:11.255Z|00979|ofproto_dpif_upcall|INFO|Overriding n-handler-threads to 5, setting n-revalidator-threads to 2
+2026-12-28T15:05:11.255Z|00980|ofproto_dpif_upcall|INFO|Starting 7 threads
+2026-12-28T15:05:11.258Z|00981|bridge|INFO|bridge s1: added interface s1-eth5 on port 5
+2026-12-28T15:05:11.261Z|00982|bridge|INFO|bridge s1: added interface s1-eth2 on port 2
+2026-12-28T15:05:11.262Z|00983|bridge|INFO|bridge s1: added interface s1-eth1 on port 1
+2026-12-28T15:05:11.406Z|00984|bridge|INFO|bridge s1: added interface s1 on port 65534
+2026-12-28T15:05:11.406Z|00985|bridge|INFO|bridge s1: using datapath ID 0000000000000001
+2026-12-28T15:05:11.407Z|00001|ofproto_dpif_upcall(handler128)|INFO|received packet on unassociated datapath port 3 (no OpenFlow port for datapath port 3)
+2026-12-28T15:05:11.408Z|00986|connmgr|INFO|s1: added service controller "punix:/var/run/openvswitch/s1.mgmt"
+2026-12-28T15:05:11.472Z|00987|stp|DBG|Dropped 19 log messages in last 5 seconds (most recently, 5 seconds ago) due to excessive rate
+2026-12-28T15:05:11.472Z|00988|stp|DBG|bridge: s1, port: s1-eth5, transmit config bpdu
+2026-12-28T15:05:11.472Z|00989|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu
+2026-12-28T15:05:11.472Z|00990|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu
+2026-12-28T15:05:11.475Z|00991|bridge|INFO|bridge s2: added interface s2-eth4 on port 4
+2026-12-28T15:05:11.477Z|00992|bridge|INFO|bridge s2: added interface s2-eth2 on port 2
+2026-12-28T15:05:11.480Z|00993|bridge|INFO|bridge s2: added interface s2-eth5 on port 5
+2026-12-28T15:05:11.482Z|00994|bridge|INFO|bridge s2: added interface s2-eth3 on port 3
+2026-12-28T15:05:11.488Z|00995|bridge|INFO|bridge s2: added interface s2-eth1 on port 1
+2026-12-28T15:05:11.602Z|00996|bridge|INFO|bridge s2: added interface s2 on port 65534
+2026-12-28T15:05:11.603Z|00997|bridge|INFO|bridge s2: using datapath ID 0000000000000002
+2026-12-28T15:05:11.603Z|00998|connmgr|INFO|s2: added service controller "punix:/var/run/openvswitch/s2.mgmt"
+2026-12-28T15:05:11.607Z|00999|stp|DBG|bridge: s2, port: s2-eth4, transmit config bpdu
+2026-12-28T15:05:11.610Z|01000|stp|DBG|bridge: s2, port: s2-eth3, transmit config bpdu
+2026-12-28T15:05:11.682Z|01001|bridge|INFO|bridge s3: added interface s3-eth5 on port 5
+2026-12-28T15:05:11.685Z|01002|bridge|INFO|bridge s3: added interface s3-eth3 on port 3
+2026-12-28T15:05:11.687Z|01003|bridge|INFO|bridge s3: added interface s3-eth1 on port 1
+2026-12-28T15:05:11.688Z|01004|bridge|INFO|bridge s3: added interface s3-eth2 on port 2
+2026-12-28T15:05:11.689Z|01005|bridge|INFO|bridge s3: added interface s3-eth4 on port 4
+2026-12-28T15:05:11.932Z|01006|bridge|INFO|bridge s3: added interface s3 on port 65534
+2026-12-28T15:05:11.933Z|01007|bridge|INFO|bridge s3: using datapath ID 0000000000000003
+2026-12-28T15:05:11.933Z|01008|connmgr|INFO|s3: added service controller "punix:/var/run/openvswitch/s3.mgmt"
+2026-12-28T15:05:11.933Z|00001|ofproto_dpif_upcall(handler130)|INFO|received packet on unassociated datapath port 13 (no OpenFlow port for datapath port 13)
+2026-12-28T15:05:11.938Z|01009|stp|DBG|Dropped 4 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:11.938Z|01010|stp|DBG|bridge: s3, port: s3-eth5, transmit config bpdu
+2026-12-28T15:05:12.049Z|01011|bridge|INFO|bridge s4: added interface s4-eth3 on port 3
+2026-12-28T15:05:12.049Z|01012|bridge|INFO|bridge s4: added interface s4-eth1 on port 1
+2026-12-28T15:05:12.051Z|01013|bridge|INFO|bridge s4: added interface s4-eth5 on port 5
+2026-12-28T15:05:12.052Z|01014|bridge|INFO|bridge s4: added interface s4-eth2 on port 2
+2026-12-28T15:05:12.220Z|01015|bridge|INFO|bridge s4: added interface s4 on port 65534
+2026-12-28T15:05:12.221Z|01016|bridge|INFO|bridge s4: using datapath ID 0000000000000004
+2026-12-28T15:05:12.221Z|01017|connmgr|INFO|s4: added service controller "punix:/var/run/openvswitch/s4.mgmt"
+2026-12-28T15:05:12.260Z|01018|bridge|INFO|bridge s5: added interface s5-eth5 on port 5
+2026-12-28T15:05:12.260Z|01019|bridge|INFO|bridge s5: added interface s5-eth2 on port 2
+2026-12-28T15:05:12.260Z|01020|bridge|INFO|bridge s5: added interface s5-eth1 on port 1
+2026-12-28T15:05:12.261Z|01021|bridge|INFO|bridge s5: added interface s5-eth3 on port 3
+2026-12-28T15:05:12.271Z|01022|bridge|INFO|bridge s5: added interface s5 on port 65534
+2026-12-28T15:05:12.272Z|01023|bridge|INFO|bridge s5: using datapath ID 0000000000000005
+2026-12-28T15:05:12.272Z|01024|connmgr|INFO|s5: added service controller "punix:/var/run/openvswitch/s5.mgmt"
+2026-12-28T15:05:13.292Z|01025|stp|DBG|Dropped 58 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:13.292Z|01026|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:05:14.311Z|01027|stp|DBG|Dropped 44 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:14.311Z|01028|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:15.803Z|01029|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:15.803Z|01030|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+2026-12-28T15:05:16.803Z|01031|stp|DBG|Dropped 16 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:16.803Z|01032|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:17.805Z|01033|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:17.805Z|01034|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:18.807Z|01035|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:18.807Z|01036|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:19.808Z|01037|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:19.808Z|01038|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:20.810Z|01039|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:20.811Z|01040|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:21.812Z|01041|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:21.812Z|01042|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:22.813Z|01043|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:22.814Z|01044|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:23.816Z|01045|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:23.816Z|01046|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:24.817Z|01047|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:24.818Z|01048|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:25.820Z|01049|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:25.820Z|01050|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:26.822Z|01051|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:26.822Z|01052|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:27.835Z|01053|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:27.835Z|01054|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:28.842Z|01055|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:28.842Z|01056|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:29.844Z|01057|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:29.844Z|01058|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:30.843Z|01059|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:30.843Z|01060|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:31.846Z|01061|stp|DBG|Dropped 10 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:31.846Z|01062|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:32.847Z|01063|stp|DBG|Dropped 8 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:32.847Z|01064|stp|DBG|bridge: s1, port: s1-eth1, transmit config bpdu pending
+2026-12-28T15:05:33.353Z|01065|stp|DBG|Dropped 11 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:33.353Z|01066|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:05:34.367Z|01067|stp|DBG|Dropped 62 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:34.367Z|01068|stp|DBG|bridge: s3, root port: s3-eth1, transmit tcn
+2026-12-28T15:05:35.375Z|01069|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:35.375Z|01070|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:35.876Z|01071|stp|DBG|Dropped 1 log messages in last 0 seconds (most recently, 0 seconds ago) due to excessive rate
+2026-12-28T15:05:35.876Z|01072|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:36.878Z|01073|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 0 seconds ago) due to excessive rate
+2026-12-28T15:05:36.878Z|01074|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:37.880Z|01075|stp|DBG|Dropped 24 log messages in last 2 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:37.880Z|01076|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:38.886Z|01077|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:38.886Z|01078|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:39.905Z|01079|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:39.905Z|01080|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:40.913Z|01081|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:40.913Z|01082|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:41.926Z|01083|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:41.926Z|01084|stp|DBG|bridge: s4, port: s4-eth3, transmit config bpdu
+2026-12-28T15:05:43.367Z|01085|stp|DBG|Dropped 30 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:43.367Z|01086|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+2026-12-28T15:05:43.874Z|01087|stp|DBG|Dropped 28 log messages in last 0 seconds (most recently, 0 seconds ago) due to excessive rate
+2026-12-28T15:05:43.874Z|01088|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:44.888Z|01089|stp|DBG|Dropped 26 log messages in last 2 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:44.888Z|01090|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:45.889Z|01091|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:45.889Z|01092|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:46.891Z|01093|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:46.891Z|01094|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:47.892Z|01095|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:47.892Z|01096|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:48.899Z|01097|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:48.899Z|01098|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:49.901Z|01099|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:49.901Z|01100|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:50.903Z|01101|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:50.903Z|01102|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:51.905Z|01103|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:51.905Z|01104|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:52.906Z|01105|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:52.906Z|01106|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:53.907Z|01107|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:53.907Z|01108|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:54.909Z|01109|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:54.909Z|01110|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:55.912Z|01111|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:55.912Z|01112|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:56.913Z|01113|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:56.913Z|01114|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:57.915Z|01115|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:57.915Z|01116|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:58.917Z|01117|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:58.917Z|01118|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:05:59.919Z|01119|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:05:59.919Z|01120|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:00.920Z|01121|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:00.921Z|01122|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:01.922Z|01123|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:01.922Z|01124|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:02.923Z|01125|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:02.923Z|01126|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+2026-12-28T15:06:03.931Z|01127|stp|DBG|Dropped 30 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:03.931Z|01128|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:04.933Z|01129|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:04.933Z|01130|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:05.935Z|01131|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:05.935Z|01132|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:06.936Z|01133|stp|DBG|Dropped 24 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:06.936Z|01134|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:07.190Z|01135|stp|INFO|Dropped 46 log messages in last 61 seconds (most recently, 4 seconds ago) due to excessive rate
+2026-12-28T15:06:07.190Z|01136|stp|INFO|s2: detected topology change.
+2026-12-28T15:06:08.210Z|01137|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:08.210Z|01138|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:09.216Z|01139|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:09.216Z|01140|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:10.224Z|01141|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:10.224Z|01142|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:11.237Z|01143|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:11.237Z|01144|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:12.238Z|01145|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:12.238Z|01146|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:13.248Z|01147|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:13.248Z|01148|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:14.251Z|01149|stp|DBG|Dropped 15 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:14.251Z|01150|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:15.253Z|01151|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:15.253Z|01152|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:16.266Z|01153|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:16.266Z|01154|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:17.268Z|01155|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:17.268Z|01156|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:18.269Z|01157|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:18.270Z|01158|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:19.272Z|01159|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:19.272Z|01160|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:20.273Z|01161|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:20.273Z|01162|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:21.285Z|01163|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:21.286Z|01164|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:22.288Z|01165|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:22.288Z|01166|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:23.290Z|01167|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:23.290Z|01168|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:24.293Z|01169|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:24.293Z|01170|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:25.295Z|01171|stp|DBG|Dropped 17 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:25.295Z|01172|stp|DBG|bridge: s3, port: s3-eth3, transmit config bpdu
+2026-12-28T15:06:26.301Z|01173|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:26.301Z|01174|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+2026-12-28T15:06:27.314Z|01175|stp|DBG|Dropped 40 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:27.314Z|01176|stp|DBG|bridge: s4, root port: s4-eth2, transmit tcn
+2026-12-28T15:06:28.317Z|01177|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:28.317Z|01178|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:29.318Z|01179|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:29.318Z|01180|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:30.319Z|01181|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:30.319Z|01182|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:31.321Z|01183|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:31.321Z|01184|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:32.322Z|01185|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:32.322Z|01186|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:33.322Z|01187|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:33.322Z|01188|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:34.324Z|01189|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:34.325Z|01190|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:35.326Z|01191|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:35.326Z|01192|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:36.327Z|01193|stp|DBG|Dropped 18 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:36.327Z|01194|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:37.329Z|01195|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:37.329Z|01196|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:38.330Z|01197|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:38.330Z|01198|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:39.332Z|01199|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:39.332Z|01200|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:40.334Z|01201|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:40.334Z|01202|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:41.340Z|01203|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:41.340Z|01204|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:42.343Z|01205|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:42.343Z|01206|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:43.345Z|01207|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:43.345Z|01208|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:44.347Z|01209|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:44.347Z|01210|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:45.349Z|01211|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:45.349Z|01212|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:46.350Z|01213|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:46.350Z|01214|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:47.352Z|01215|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:47.352Z|01216|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:48.355Z|01217|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:48.355Z|01218|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:49.357Z|01219|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:49.357Z|01220|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:50.358Z|01221|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:50.359Z|01222|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:51.361Z|01223|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:51.361Z|01224|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:52.362Z|01225|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:52.362Z|01226|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:53.364Z|01227|stp|DBG|Dropped 19 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:53.364Z|01228|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:54.366Z|01229|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:54.366Z|01230|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:55.368Z|01231|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:55.368Z|01232|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:56.376Z|01233|stp|DBG|Dropped 29 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:56.376Z|01234|stp|DBG|bridge: s3, port: s3-eth2, transmit config bpdu
+2026-12-28T15:06:56.877Z|01235|stp|DBG|Dropped 6 log messages in last 0 seconds (most recently, 0 seconds ago) due to excessive rate
+2026-12-28T15:06:56.877Z|01236|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:06:57.879Z|01237|stp|DBG|Dropped 25 log messages in last 2 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:57.879Z|01238|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:06:58.881Z|01239|stp|DBG|Dropped 22 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:58.881Z|01240|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:06:59.883Z|01241|stp|DBG|Dropped 21 log messages in last 1 seconds (most recently, 1 seconds ago) due to excessive rate
+2026-12-28T15:06:59.883Z|01242|stp|DBG|bridge: s1, port: s1-eth2, transmit config bpdu pending
+2026-12-28T15:07:00.318Z|01243|bridge|INFO|bridge s1: deleted interface s1-eth5 on port 5
+2026-12-28T15:07:00.326Z|01244|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.353Z|01245|bridge|INFO|bridge s2: deleted interface s2-eth5 on port 5
+2026-12-28T15:07:00.359Z|01246|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.364Z|01247|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:07:00.387Z|01248|bridge|INFO|bridge s4: deleted interface s4-eth5 on port 5
+2026-12-28T15:07:00.388Z|01249|bridge|INFO|bridge s3: deleted interface s3-eth5 on port 5
+2026-12-28T15:07:00.393Z|01250|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:07:00.398Z|01251|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.403Z|01252|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:07:00.409Z|01253|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:07:00.411Z|01254|ofproto|WARN|Dropped 8 log messages in last 114 seconds (most recently, 114 seconds ago) due to excessive rate
+2026-12-28T15:07:00.411Z|01255|ofproto|WARN|s5: cannot get STP status on nonexistent port 5
+2026-12-28T15:07:00.411Z|01256|ofproto|WARN|s5: cannot get RSTP status on nonexistent port 5
+2026-12-28T15:07:00.425Z|01257|bridge|INFO|bridge s1: deleted interface s1-eth1 on port 1
+2026-12-28T15:07:00.425Z|01258|bridge|INFO|bridge s5: deleted interface s5-eth5 on port 5
+2026-12-28T15:07:00.425Z|01259|bridge|INFO|bridge s2: deleted interface s2-eth1 on port 1
+2026-12-28T15:07:00.431Z|01260|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:07:00.436Z|01261|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.444Z|01262|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:07:00.451Z|01263|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:07:00.456Z|01264|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:07:00.461Z|01265|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:07:00.468Z|01266|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:07:00.479Z|01267|bridge|INFO|bridge s1: deleted interface s1-eth2 on port 2
+2026-12-28T15:07:00.479Z|01268|bridge|INFO|bridge s3: deleted interface s3-eth2 on port 2
+2026-12-28T15:07:00.479Z|01269|bridge|INFO|bridge s3: deleted interface s3-eth1 on port 1
+2026-12-28T15:07:00.479Z|01270|bridge|INFO|bridge s2: deleted interface s2-eth2 on port 2
+2026-12-28T15:07:00.484Z|01271|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:07:00.492Z|01272|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.499Z|01273|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:07:00.504Z|01274|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:07:00.511Z|01275|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:07:00.516Z|01276|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:07:00.524Z|01277|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:07:00.529Z|01278|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:07:00.536Z|01279|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:07:00.544Z|01280|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:07:00.550Z|01281|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:07:00.568Z|01282|bridge|INFO|bridge s4: deleted interface s4-eth1 on port 1
+2026-12-28T15:07:00.568Z|01283|bridge|INFO|bridge s4: deleted interface s4-eth2 on port 2
+2026-12-28T15:07:00.568Z|01284|bridge|INFO|bridge s3: deleted interface s3-eth3 on port 3
+2026-12-28T15:07:00.568Z|01285|bridge|INFO|bridge s3: deleted interface s3-eth4 on port 4
+2026-12-28T15:07:00.568Z|01286|bridge|INFO|bridge s5: deleted interface s5-eth1 on port 1
+2026-12-28T15:07:00.568Z|01287|bridge|INFO|bridge s5: deleted interface s5-eth2 on port 2
+2026-12-28T15:07:00.568Z|01288|bridge|INFO|bridge s2: deleted interface s2-eth4 on port 4
+2026-12-28T15:07:00.568Z|01289|bridge|INFO|bridge s2: deleted interface s2-eth3 on port 3
+2026-12-28T15:07:00.574Z|01290|bridge|WARN|could not open network device s4-eth1 (No such device)
+2026-12-28T15:07:00.579Z|01291|bridge|WARN|could not open network device s4-eth5 (No such device)
+2026-12-28T15:07:00.584Z|01292|bridge|WARN|could not open network device s4-eth2 (No such device)
+2026-12-28T15:07:00.592Z|01293|bridge|WARN|could not open network device s1-eth5 (No such device)
+2026-12-28T15:07:00.597Z|01294|bridge|WARN|could not open network device s1-eth2 (No such device)
+2026-12-28T15:07:00.603Z|01295|bridge|WARN|could not open network device s1-eth1 (No such device)
+2026-12-28T15:07:00.608Z|01296|bridge|WARN|could not open network device s3-eth5 (No such device)
+2026-12-28T15:07:00.613Z|01297|bridge|WARN|could not open network device s3-eth3 (No such device)
+2026-12-28T15:07:00.618Z|01298|bridge|WARN|could not open network device s3-eth1 (No such device)
+2026-12-28T15:07:00.623Z|01299|bridge|WARN|could not open network device s3-eth2 (No such device)
+2026-12-28T15:07:00.629Z|01300|bridge|WARN|could not open network device s3-eth4 (No such device)
+2026-12-28T15:07:00.634Z|01301|bridge|WARN|could not open network device s5-eth5 (No such device)
+2026-12-28T15:07:00.639Z|01302|bridge|WARN|could not open network device s5-eth2 (No such device)
+2026-12-28T15:07:00.644Z|01303|bridge|WARN|could not open network device s5-eth1 (No such device)
+2026-12-28T15:07:00.650Z|01304|bridge|WARN|could not open network device s2-eth4 (No such device)
+2026-12-28T15:07:00.655Z|01305|bridge|WARN|could not open network device s2-eth2 (No such device)
+2026-12-28T15:07:00.660Z|01306|bridge|WARN|could not open network device s2-eth5 (No such device)
+2026-12-28T15:07:00.665Z|01307|bridge|WARN|could not open network device s2-eth3 (No such device)
+2026-12-28T15:07:00.670Z|01308|bridge|WARN|could not open network device s2-eth1 (No such device)
+2026-12-28T15:07:00.676Z|01309|bridge|INFO|bridge s4: deleted interface s4-eth3 on port 3
+2026-12-28T15:07:00.676Z|01310|bridge|INFO|bridge s4: deleted interface s4 on port 65534
+2026-12-28T15:07:00.685Z|01311|bridge|INFO|bridge s1: deleted interface s1 on port 65534
+2026-12-28T15:07:00.692Z|01312|bridge|INFO|bridge s3: deleted interface s3 on port 65534
+2026-12-28T15:07:00.699Z|01313|bridge|INFO|bridge s5: deleted interface s5-eth3 on port 3
+2026-12-28T15:07:00.699Z|01314|bridge|INFO|bridge s5: deleted interface s5 on port 65534
+2026-12-28T15:07:00.706Z|01315|bridge|INFO|bridge s2: deleted interface s2 on port 65534

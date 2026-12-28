@@ -1,0 +1,16 @@
+189:2026-12-28T15:01:34.097Z|00169|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+195:2026-12-28T15:01:36.127Z|00175|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+386:2026-12-28T15:02:05.655Z|00366|stp|DBG|bridge: s4, port: s4-eth2, message age timer expired
+390:2026-12-28T15:02:06.162Z|00370|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+520:2026-12-28T15:03:10.120Z|00500|stp|DBG|bridge: s4, root port: s4-eth2, transmit tcn
+714:2026-12-28T15:03:38.520Z|00694|stp|DBG|bridge: s4, port: s4-eth2, message age timer expired
+716:2026-12-28T15:03:39.527Z|00696|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+718:2026-12-28T15:03:40.033Z|00698|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+824:2026-12-28T15:04:32.208Z|00804|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+1052:2026-12-28T15:05:15.803Z|01030|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+1088:2026-12-28T15:05:33.353Z|01066|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+1090:2026-12-28T15:05:34.367Z|01068|stp|DBG|bridge: s3, root port: s3-eth1, transmit tcn
+1108:2026-12-28T15:05:43.367Z|01086|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+1148:2026-12-28T15:06:02.923Z|01126|stp|DBG|bridge: s4, root port: s4-eth1, transmit tcn
+1196:2026-12-28T15:06:26.301Z|01174|stp|DBG|bridge: s4, port: s4-eth1, message age timer expired
+1198:2026-12-28T15:06:27.314Z|01176|stp|DBG|bridge: s4, root port: s4-eth2, transmit tcn
