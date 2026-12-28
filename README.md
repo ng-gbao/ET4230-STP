@@ -13,7 +13,8 @@ The completed five-switch experiments and their original evidence are included. 
 - [python-simu/](python-simu/) — simulator, visualization, and recorded outputs.
 - [mininet-ovs/](mininet-ovs/) — OVS harness, exporter, and original Ubuntu evidence.
 - [tests/](tests/) — independent oracle, simulator and mocked harness tests.
-- [report-figures/screenshots/](report-figures/screenshots/) — supplementary terminal and Wireshark evidence.
+- [stp-timer-investigation/](stp-timer-investigation/) — supplementary OVS timer diagnostic, kept separate from the primary results.
+- [report-figures/](report-figures/) — figure generator, [generated figures](report-figures/output/) and original [screenshots](report-figures/screenshots/).
 - [docs/](docs/) — technical validation and reproduction instructions.
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — current project status.
 
@@ -43,21 +44,26 @@ Inspect [summary](python-simu/output/summary.csv), [ports](python-simu/output/po
 
 ## Regenerate the report figures
 
-Run from the repository root with Python 3.11 or 3.12.
+Run from the repository root with Python 3.10 or later. The only extra dependency is Matplotlib.
 
 ```bash
-python -m pip install "matplotlib>=3.6" numpy
-python report-figures/generate_figures.py
+python3 -m pip install "matplotlib>=3.6"
+python3 report-figures/generate_figures.py
 ```
 
-The [plotting script](report-figures/generate_figures.py) writes four PNGs to `report-figures/output/` using committed data. No Mininet session is required. Git ignores these generated images.
+The [plotting script](report-figures/generate_figures.py) reads committed evidence through [evidence.py](report-figures/evidence.py) and writes each figure as a 300 dpi PNG and an SVG to [report-figures/output/](report-figures/output/). It never runs the simulator or Mininet. Use `--out DIR` to write elsewhere and `--repo DIR` to read another checkout. The tracked files were generated with Python 3.14.4 and Matplotlib 3.11.2; other versions can render different bytes from the same data.
 
-| Figure | Input | What the plot shows |
-| --- | --- | --- |
-| 5.6 | `mininet-ovs/output/ovs-summary.csv` | Individual runs, mean and sample standard deviation |
-| 5.7 | `mininet-ovs/output/ovs-timeline.csv` | Run 1 port states. Each last segment extends 3 s beyond the final sample for visibility only. |
-| 5.8 | `mininet-ovs/output/stp.pcap` | BPDU counts by type and flags |
-| 5.11 | `python-simu/output/summary.csv` and `mininet-ovs/output/ovs-summary.csv` | Simulated time versus mean sampled OVS wall-clock time |
+| Figure | Files | Input | What the plot shows |
+| --- | --- | --- | --- |
+| 5.1 | [PNG](report-figures/output/figure_5_1.png), [SVG](report-figures/output/figure_5_1.svg) | `experiments/five_switch.json`, `python-simu/output/summary.json`, `ports.csv` | Python settled topology in six scenarios, with port number and role at each link end |
+| 5.2 | [PNG](report-figures/output/figure_5_2.png), [SVG](report-figures/output/figure_5_2.svg) | `python-simu/output/timeline.csv`, `summary.json`, `summary.csv` | Python port-state transitions of selected ports in simulated time |
+| 5.6 | [PNG](report-figures/output/figure_5_6.png), [SVG](report-figures/output/figure_5_6.svg) | `mininet-ovs/output/ovs-summary.csv` | Three primary OVS runs, mean and sample standard deviation |
+| 5.7 | [PNG](report-figures/output/figure_5_7.png), [SVG](report-figures/output/figure_5_7.svg) | `mininet-ovs/output/ovs-timeline.csv` | Primary run 1 sampled port states, ending at the last recorded sample |
+| 5.7a | [PNG](report-figures/output/figure_5_7a.png), [SVG](report-figures/output/figure_5_7a.svg) | `stp-timer-investigation/stp-debug.log`, `results/run-1.json`, `results/capture.json` | **Supplementary** Message Age Timer expiration and the port changes that follow |
+| 5.8 | [PNG](report-figures/output/figure_5_8.png), [SVG](report-figures/output/figure_5_8.svg) | `mininet-ovs/output/stp.pcap` | Primary BPDU counts: Configuration flags and TCN type |
+| 5.11 | [PNG](report-figures/output/figure_5_11.png), [SVG](report-figures/output/figure_5_11.svg) | `python-simu/output/summary.csv`, `mininet-ovs/output/ovs-summary.csv` | Python simulated time and mean sampled OVS wall-clock time |
+
+The figures label roles R (Root), D (Designated), N (Non-designated) and X (Disabled). N is the presentation label for ports that the simulator and OVS call `alternate`; Classic STP does not define the RSTP Alternate Port role.
 
 ## Experiments
 
@@ -90,6 +96,16 @@ All three repetitions agree with Python on settled bridge election, root costs, 
 
 Python uses simulated event time. OVS uses sampled wall-clock time. The OVS timeline shows extra blocking periods before listening and learning in startup and link failure. The PCAP records 117 Classic STP frames (109 Configuration and 8 TCN), with 1-second advertised Hello Time after configuration despite a 2-second request. See [validation](docs/validation.md) for interpretation and limitations.
 
+### Supplementary timer diagnostic
+
+A separate run on 2026-12-28 repeated the scenarios once with OVS STP debug logging. Its values are not part of the table above.
+
+- **Link failure:** the log records Message Age Timer expiration on the old Root Port `s4-eth1` 18.573 s and 19.116 s after the failure, in two trials. The replacement `s4-eth2` was first sampled in Listening 0.097 s and 0.270 s later, and convergence followed at 48.625 s and 48.950 s. This supports stale root information ageing out as the source of the wait before the two Forward Delay intervals.
+- **Startup:** the standalone Normal scenario converged in 32.732 s, so the extra 20 s seen in the primary runs is not mandatory.
+- **Hello Time:** the OVS 3.7.1 source passes `stp-hello-time` on without converting seconds to milliseconds. A setting of 2 is then clamped to the 1-second minimum.
+
+See the [full analysis](docs/validation.md#supplementary-timer-diagnostic) for what was logged, sampled and inferred.
+
 ## Evidence guide
 
 | Evidence | Files |
@@ -99,6 +115,7 @@ Python uses simulated event time. OVS uses sampled wall-clock time. The OVS time
 | OVS original repetitions and ping logs | [Run 1](mininet-ovs/output/run-1.json), [Run 2](mininet-ovs/output/run-2.json), [Run 3](mininet-ovs/output/run-3.json), [logs and checksums](mininet-ovs/output/) |
 | OVS measurements and comparison | [summary](mininet-ovs/output/ovs-summary.csv), [statistics](mininet-ovs/output/ovs-statistics.csv), [ports](mininet-ovs/output/ovs-ports.csv), [timeline](mininet-ovs/output/ovs-timeline.csv) |
 | Wire evidence and provenance | [PCAP](mininet-ovs/output/stp.pcap), [capture JSON](mininet-ovs/output/capture.json), [capture log](mininet-ovs/output/capture.log), [environment](mininet-ovs/output/environment.txt) |
+| Supplementary timer diagnostic | [overview](stp-timer-investigation/README.md), [debug log](stp-timer-investigation/stp-debug.log), [results and checksums](stp-timer-investigation/results/) |
 | Screenshots | [OVS results](report-figures/screenshots/terminal-ovs-results.png), [pingAll](report-figures/screenshots/terminal-pingall.png), [Configuration BPDU](report-figures/screenshots/wireshark-configuration-bpdu.png), [TCN BPDU](report-figures/screenshots/wireshark-tcn-bpdu.png) |
 
 ## How the simulation works
@@ -119,5 +136,5 @@ The listening and learning states represent timers. Frame forwarding, MAC learni
 
 The pytest suite checks bridge and port elections, tie-breaking, BPDU expiry, equal-time event ordering, port transitions and topology changes. It covers isolated and disconnected bridges, pairs, triangles, square and chorded rings, a complete mesh and parallel links. A test-only shortest-path oracle independently computes the minimum Bridge ID per physical component, root costs, eligible Root Ports and Designated Port winners. The tests compare all settled bridge and port decisions and require exactly one forwarding tree per component.
 
-Seeds 4230 through 4234 build rings of four through eight bridges with seeded extra links and a mix of equal and unequal costs. Each seed exercises startup, priority reduction and restoration, forwarding-link failure, blocked-link failure, and a sequence of flaps, partition and rejoin. Every settled checkpoint is compared with the oracle. Pytest also compares output schemas and tests the Ubuntu harness with mocked Mininet and OVSDB. [Technical audit](docs/validation.md)
+Seeds 4230 through 4234 build rings of four through eight bridges with seeded extra links and a mix of equal and unequal costs. Each seed exercises startup, priority reduction and restoration, forwarding-link failure, blocked-link failure, and a sequence of flaps, partition and rejoin. Every settled checkpoint is compared with the oracle. Pytest also compares output schemas, tests the Ubuntu harness with mocked Mininet and OVSDB, and checks the values behind the report figures. The figure-drawing test is skipped when Matplotlib is not installed, as in CI. [Technical audit](docs/validation.md)
 

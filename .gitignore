@@ -8,4 +8,7 @@ ovs-validation.json
 # Local development history
 /CLOUD.md
 
-/report-figures/output/
+# Only the generated report figures are tracked in this directory
+/report-figures/output/*
+!/report-figures/output/figure_5_*.png
+!/report-figures/output/figure_5_*.svg
