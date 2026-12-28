@@ -1,0 +1,4 @@
+case,n,min_s,mean_s,max_s,sample_sd_s
+link_failure,1,48.625,48.625,48.625,
+normal,1,32.732,32.732,32.732,
+priority_change,1,31.41,31.41,31.41,

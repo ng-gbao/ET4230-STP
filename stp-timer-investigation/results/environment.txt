@@ -1,0 +1,14 @@
+Mon Dec 28 15:01:01 UTC 2026
+59310c74f608c5759b1deaf3bdf620b95a8ba816
+Python 3.14.4
+ovs-vsctl (Open vSwitch) 3.7.1
+DB Schema 8.8.0
+2.3.0
+tcpdump version 4.99.6
+libpcap version 1.10.6 (64-bit time_t, with TPACKET_V3)
+OpenSSL 3.5.5 27 Jan 2026
+64-bit build, 64-bit time_t
+0f4a4b70b959c8689c2e9a8c99c9d0dd5c139ba747e446aaa1ed39f1fe473f30  experiments/five_switch.json
+3f17d7b8859ab31e63f4791e8810e857f7e794b00e2c5aef7fa40d274a4600a3  mininet-ovs/export_ovs.py
+e6ad1479218eb54771666e9f1b052743ff4917a2aba0052637b217c3f95792ad  mininet-ovs/validate_stp.py
+d4ec0f166fdfdbee3932498ac39090814bd04b66eb2c85d280b4768ce4faa625  mininet-ovs/run_all.sh
